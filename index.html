@@ -7,6 +7,9 @@
   <meta name="design-style" content="handbook">
   <title>Ôn tập Vật lý 11 HK1 — Chương II: Sóng | THPT Bình Hưng Hòa</title>
   <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMath(document.body)"></script>
   <style>
     :root {
       color-scheme: light;
@@ -425,15 +428,26 @@
       color: var(--primary);
     }
     .formula-line {
-      font-family: var(--font-label);
+      font-family: var(--font-body);
       background: var(--surface-container);
       color: var(--on-surface);
       padding: var(--space-xs) var(--space-sm);
       border-radius: var(--rounded);
-      font-size: 0.875rem;
-      font-weight: 600;
+      font-size: 0.9375rem;
+      font-weight: 500;
       margin: var(--space-xs) 0;
       display: block;
+      line-height: 1.65;
+    }
+    .formula-line .katex {
+      font-size: 1.05em;
+      font-weight: 400;
+    }
+    .katex {
+      font-size: 1.03em;
+    }
+    .readout-chip .val .katex {
+      font-size: 1em;
     }
 
     /* Practice Filter Bar */
@@ -796,10 +810,10 @@
               <canvas id="canvas-sim-1"></canvas>
             </div>
             <div class="formula-readout">
-              <div class="readout-chip"><div class="lbl">CHU KÌ (T)</div><div class="val" id="s1-T">0,50 s</div></div>
-              <div class="readout-chip"><div class="lbl">BƯỚC SÓNG (λ)</div><div class="val" id="s1-lam">2,00 m</div></div>
-              <div class="readout-chip"><div class="lbl">TẦN SỐ GÓC (ω)</div><div class="val" id="s1-w">12,57 rad/s</div></div>
-              <div class="readout-chip"><div class="lbl">V_MAX PHẦN TỬ</div><div class="val" id="s1-vmax">37,7 cm/s</div></div>
+              <div class="readout-chip"><div class="lbl">CHU KÌ ($T$)</div><div class="val" id="s1-T">0,50 s</div></div>
+              <div class="readout-chip"><div class="lbl">BƯỚC SÓNG ($\lambda$)</div><div class="val" id="s1-lam">2,00 m</div></div>
+              <div class="readout-chip"><div class="lbl">TẦN SỐ GÓC ($\omega$)</div><div class="val" id="s1-w">12,57 rad/s</div></div>
+              <div class="readout-chip"><div class="lbl">$v_{\max}$ PHẦN TỬ</div><div class="val" id="s1-vmax">37,7 cm/s</div></div>
             </div>
           </div>
           <div class="controls-stack panel-tan">
@@ -811,21 +825,21 @@
               </select>
             </div>
             <div class="field-group">
-              <label class="field-label" for="s1-A">Biên độ A (cm) <span class="mono-val" id="s1-A-lbl">3.0 cm</span></label>
+              <label class="field-label" for="s1-A">Biên độ $A$ (cm) <span class="mono-val" id="s1-A-lbl">3.0 cm</span></label>
               <div class="slider-row">
                 <input type="range" id="s1-A" min="1" max="6" step="0.5" value="3" oninput="syncSim1('A', this.value, true)">
                 <input type="number" id="s1-A-num" min="1" max="6" step="0.5" value="3" oninput="syncSim1('A', this.value, false)">
               </div>
             </div>
             <div class="field-group">
-              <label class="field-label" for="s1-f">Tần số f (Hz) <span class="mono-val" id="s1-f-lbl">2.0 Hz</span></label>
+              <label class="field-label" for="s1-f">Tần số $f$ (Hz) <span class="mono-val" id="s1-f-lbl">2.0 Hz</span></label>
               <div class="slider-row">
                 <input type="range" id="s1-f" min="0.5" max="5" step="0.5" value="2" oninput="syncSim1('f', this.value, true)">
                 <input type="number" id="s1-f-num" min="0.5" max="5" step="0.5" value="2" oninput="syncSim1('f', this.value, false)">
               </div>
             </div>
             <div class="field-group">
-              <label class="field-label" for="s1-v">Tốc độ truyền sóng v (m/s) <span class="mono-val" id="s1-v-lbl">4.0 m/s</span></label>
+              <label class="field-label" for="s1-v">Tốc độ truyền sóng $v$ (m/s) <span class="mono-val" id="s1-v-lbl">4.0 m/s</span></label>
               <div class="slider-row">
                 <input type="range" id="s1-v" min="1" max="8" step="0.5" value="4" oninput="syncSim1('v', this.value, true)">
                 <input type="number" id="s1-v-num" min="1" max="8" step="0.5" value="4" oninput="syncSim1('v', this.value, false)">
@@ -845,9 +859,9 @@
             </div>
             <div class="formula-readout">
               <div class="readout-chip"><div class="lbl">LOẠI BỨC XẠ</div><div class="val" id="s2-name">Ánh sáng nhìn thấy</div></div>
-              <div class="readout-chip"><div class="lbl">BƯỚC SÓNG (λ)</div><div class="val" id="s2-lam">0,55 μm</div></div>
-              <div class="readout-chip"><div class="lbl">TẦN SỐ (f = c/λ)</div><div class="val" id="s2-f">5,45×10¹⁴ Hz</div></div>
-              <div class="readout-chip"><div class="lbl">TỐC ĐỘ CHÂN KHÔNG</div><div class="val">3×10⁸ m/s</div></div>
+              <div class="readout-chip"><div class="lbl">BƯỚC SÓNG ($\lambda$)</div><div class="val" id="s2-lam">0,55 μm</div></div>
+              <div class="readout-chip"><div class="lbl">TẦN SỐ ($f = c/\lambda$)</div><div class="val" id="s2-f">$5{,}45\times 10^{14}\text{ Hz}$</div></div>
+              <div class="readout-chip"><div class="lbl">TỐC ĐỘ CHÂN KHÔNG</div><div class="val">$3\times 10^8\text{ m/s}$</div></div>
             </div>
           </div>
           <div class="controls-stack panel-tan">
@@ -867,7 +881,7 @@
               <input type="range" id="s2-pos" min="-13" max="3" step="0.1" value="-6.26" oninput="updateSim2Slider(this.value)">
             </div>
             <div class="panel-blue" id="s2-desc">
-              <strong>Đặc điểm sóng điện từ:</strong> Là sóng ngang, vectơ E vuông góc vectơ B và cùng vuông góc phương truyền sóng; E và B dao động cùng pha nhau tại mỗi điểm.
+              <strong>Đặc điểm sóng điện từ:</strong> Là sóng ngang, vectơ $\vec{E}$ vuông góc vectơ $\vec{B}$ và cùng vuông góc phương truyền sóng; $\vec{E}$ và $\vec{B}$ dao động cùng pha nhau tại mỗi điểm.
             </div>
           </div>
         </div>
@@ -879,8 +893,8 @@
               <canvas id="canvas-sim-3"></canvas>
             </div>
             <div class="formula-readout">
-              <div class="readout-chip"><div class="lbl" id="s3-r1-lbl">SỐ CỰC ĐẠI TRÊN S₁S₂</div><div class="val" id="s3-r1">5</div></div>
-              <div class="readout-chip"><div class="lbl" id="s3-r2-lbl">SỐ CỰC TIỂU TRÊN S₁S₂</div><div class="val" id="s3-r2">6</div></div>
+              <div class="readout-chip"><div class="lbl" id="s3-r1-lbl">SỐ CỰC ĐẠI TRÊN $S_1S_2$</div><div class="val" id="s3-r1">5</div></div>
+              <div class="readout-chip"><div class="lbl" id="s3-r2-lbl">SỐ CỰC TIỂU TRÊN $S_1S_2$</div><div class="val" id="s3-r2">6</div></div>
               <div class="readout-chip"><div class="lbl" id="s3-r3-lbl">CĐ – CĐ LIÊN TIẾP</div><div class="val" id="s3-r3">1,50 cm</div></div>
               <div class="readout-chip"><div class="lbl" id="s3-r4-lbl">CĐ – CT LIỀN KỀ</div><div class="val" id="s3-r4">0,75 cm</div></div>
             </div>
@@ -895,11 +909,11 @@
             </div>
             <div id="s3-water-controls">
               <div class="field-group">
-                <label class="field-label" for="s3-d">Khoảng cách hai nguồn S₁S₂ (cm) <span class="mono-val" id="s3-d-lbl">16 cm</span></label>
+                <label class="field-label" for="s3-d">Khoảng cách hai nguồn $S_1S_2$ (cm) <span class="mono-val" id="s3-d-lbl">16 cm</span></label>
                 <input type="range" id="s3-d" min="6" max="24" step="1" value="16" oninput="updateSim3()">
               </div>
               <div class="field-group">
-                <label class="field-label" for="s3-wl">Bước sóng λ (cm) <span class="mono-val" id="s3-wl-lbl">3.0 cm</span></label>
+                <label class="field-label" for="s3-wl">Bước sóng $\lambda$ (cm) <span class="mono-val" id="s3-wl-lbl">3.0 cm</span></label>
                 <input type="range" id="s3-wl" min="1.5" max="6" step="0.5" value="3" oninput="updateSim3()">
               </div>
               <div class="field-group">
@@ -912,15 +926,15 @@
             </div>
             <div id="s3-young-controls" class="hidden">
               <div class="field-group">
-                <label class="field-label" for="s3-ylam">Bước sóng ánh sáng λ (μm) <span class="mono-val" id="s3-ylam-lbl">0,55 μm</span></label>
+                <label class="field-label" for="s3-ylam">Bước sóng ánh sáng $\lambda$ ($\mu\text{m}$) <span class="mono-val" id="s3-ylam-lbl">0,55 μm</span></label>
                 <input type="range" id="s3-ylam" min="0.38" max="0.76" step="0.02" value="0.55" oninput="updateSim3()">
               </div>
               <div class="field-group">
-                <label class="field-label" for="s3-ya">Khoảng cách hai khe a (mm) <span class="mono-val" id="s3-ya-lbl">1,0 mm</span></label>
+                <label class="field-label" for="s3-ya">Khoảng cách hai khe $a$ (mm) <span class="mono-val" id="s3-ya-lbl">1,0 mm</span></label>
                 <input type="range" id="s3-ya" min="0.5" max="2.5" step="0.1" value="1.0" oninput="updateSim3()">
               </div>
               <div class="field-group">
-                <label class="field-label" for="s3-yD">Khoảng cách tới màn D (m) <span class="mono-val" id="s3-yD-lbl">2,0 m</span></label>
+                <label class="field-label" for="s3-yD">Khoảng cách tới màn $D$ (m) <span class="mono-val" id="s3-yD-lbl">2,0 m</span></label>
                 <input type="range" id="s3-yD" min="1.0" max="3.0" step="0.2" value="2.0" oninput="updateSim3()">
               </div>
             </div>
@@ -936,8 +950,8 @@
             <div class="formula-readout">
               <div class="readout-chip"><div class="lbl">SỐ BỤNG SÓNG</div><div class="val" id="s4-antinodes">3</div></div>
               <div class="readout-chip"><div class="lbl">SỐ NÚT SÓNG</div><div class="val" id="s4-nodes">4</div></div>
-              <div class="readout-chip"><div class="lbl">BƯỚC SÓNG (λ)</div><div class="val" id="s4-lam">0,80 m</div></div>
-              <div class="readout-chip"><div class="lbl">TẦN SỐ CẦN THIẾT (f)</div><div class="val" id="s4-f">75,0 Hz</div></div>
+              <div class="readout-chip"><div class="lbl">BƯỚC SÓNG ($\lambda$)</div><div class="val" id="s4-lam">0,80 m</div></div>
+              <div class="readout-chip"><div class="lbl">TẦN SỐ CẦN THIẾT ($f$)</div><div class="val" id="s4-f">75,0 Hz</div></div>
             </div>
           </div>
           <div class="controls-stack panel-tan">
@@ -949,19 +963,19 @@
               </select>
             </div>
             <div class="field-group">
-              <label class="field-label" for="s4-k">Số bó sóng nguyên (k) <span class="mono-val" id="s4-k-lbl">3</span></label>
+              <label class="field-label" for="s4-k">Số bó sóng nguyên ($k$) <span class="mono-val" id="s4-k-lbl">3</span></label>
               <input type="range" id="s4-k" min="1" max="7" step="1" value="3" oninput="updateSim4()">
             </div>
             <div class="field-group">
-              <label class="field-label" for="s4-L">Chiều dài dây L (m) <span class="mono-val" id="s4-L-lbl">1,20 m</span></label>
+              <label class="field-label" for="s4-L">Chiều dài dây $L$ (m) <span class="mono-val" id="s4-L-lbl">1,20 m</span></label>
               <input type="range" id="s4-L" min="0.6" max="2.4" step="0.2" value="1.2" oninput="updateSim4()">
             </div>
             <div class="field-group">
-              <label class="field-label" for="s4-v">Tốc độ truyền sóng v (m/s) <span class="mono-val" id="s4-v-lbl">60 m/s</span></label>
+              <label class="field-label" for="s4-v">Tốc độ truyền sóng $v$ (m/s) <span class="mono-val" id="s4-v-lbl">60 m/s</span></label>
               <input type="range" id="s4-v" min="20" max="120" step="10" value="60" oninput="updateSim4()">
             </div>
             <div class="panel-blue">
-              <strong>Khoảng cách đặc biệt:</strong> Hai nút hoặc hai bụng liên tiếp cách nhau λ/2; một nút và một bụng liền kề cách nhau λ/4.
+              <strong>Khoảng cách đặc biệt:</strong> Hai nút hoặc hai bụng liên tiếp cách nhau $\frac{\lambda}{2}$; một nút và một bụng liền kề cách nhau $\frac{\lambda}{4}$.
             </div>
           </div>
         </div>
@@ -972,37 +986,37 @@
         <article class="lesson-card">
           <h3>Bài 8. Mô tả sóng</h3>
           <p>Sóng là dao động lan truyền trong không gian theo thời gian. Phần tử môi trường chỉ dao động tại chỗ quanh VTCB.</p>
-          <span class="formula-line">v = λ·f = λ/T</span>
-          <span class="formula-line">u(x, t) = A·cos(ωt − 2πx/λ + φ₀)</span>
-          <span class="formula-line">I = E/(S·Δt) = P/(4πR²) (W/m²)</span>
+          <span class="formula-line">$\displaystyle v = \lambda f = \frac{\lambda}{T}$</span>
+          <span class="formula-line">$\displaystyle u(x, t) = A\cos\left(\omega t - \frac{2\pi x}{\lambda} + \varphi_0\right)$</span>
+          <span class="formula-line">$\displaystyle I = \frac{E}{S\cdot\Delta t} = \frac{P}{4\pi R^2}\ (\text{W/m}^2)$</span>
         </article>
         <article class="lesson-card tan-top">
           <h3>Bài 9. Sóng ngang, sóng dọc &amp; Sóng âm</h3>
           <p>Sóng ngang (vuông góc phương truyền: rắn, mặt thoáng lỏng). Sóng dọc (trùng phương truyền: rắn, lỏng, khí).</p>
-          <span class="formula-line">Âm nghe được: 16 Hz ≤ f ≤ 20 000 Hz</span>
-          <span class="formula-line">Hạ âm: f &lt; 16 Hz · Siêu âm: f &gt; 20 000 Hz</span>
-          <span class="formula-line">v_rắn &gt; v_lỏng &gt; v_khí (cùng điều kiện)</span>
+          <span class="formula-line">Âm nghe được: $16\text{ Hz} \le f \le 20\,000\text{ Hz}$</span>
+          <span class="formula-line">Hạ âm: $f &lt; 16\text{ Hz}$ · Siêu âm: $f &gt; 20\,000\text{ Hz}$</span>
+          <span class="formula-line">$v_{\text{rắn}} &gt; v_{\text{lỏng}} &gt; v_{\text{khí}}$ (cùng điều kiện)</span>
         </article>
         <article class="lesson-card">
           <h3>Bài 11. Sóng điện từ</h3>
-          <p>Sóng ngang (E ⊥ B ⊥ v, E và B cùng pha), truyền được trong chân không với tốc độ c = 3·10⁸ m/s.</p>
-          <span class="formula-line">λ = c·T = c/f (chân không)</span>
-          <span class="formula-line">Ánh sáng nhìn thấy: 0,38 μm – 0,76 μm</span>
-          <span class="formula-line">Tần số f không đổi khi truyền qua các môi trường</span>
+          <p>Sóng ngang ($\vec{E} \perp \vec{B} \perp \vec{v}$, $\vec{E}$ và $\vec{B}$ cùng pha), truyền được trong chân không với tốc độ $c = 3\cdot 10^8\text{ m/s}$.</p>
+          <span class="formula-line">$\displaystyle \lambda = cT = \frac{c}{f}$ (chân không)</span>
+          <span class="formula-line">Ánh sáng nhìn thấy: $0{,}38\ \mu\text{m} - 0{,}76\ \mu\text{m}$</span>
+          <span class="formula-line">Tần số $f$ không đổi khi truyền qua các môi trường</span>
         </article>
         <article class="lesson-card tan-top">
           <h3>Bài 12. Giao thoa sóng &amp; Thí nghiệm Young</h3>
           <p>Hai nguồn kết hợp: cùng phương, cùng tần số, hiệu số pha không đổi theo thời gian.</p>
-          <span class="formula-line">Cực đại (cùng pha): d₂ − d₁ = kλ</span>
-          <span class="formula-line">Cực tiểu (cùng pha): d₂ − d₁ = (k + 0,5)λ</span>
-          <span class="formula-line">Young: i = λD/a; x_s = ki; x_t = (k+0,5)i</span>
+          <span class="formula-line">Cực đại (cùng pha): $d_2 - d_1 = k\lambda$</span>
+          <span class="formula-line">Cực tiểu (cùng pha): $d_2 - d_1 = (k + 0{,}5)\lambda$</span>
+          <span class="formula-line">Young: $\displaystyle i = \frac{\lambda D}{a}; \ x_s = ki; \ x_t = (k + 0{,}5)i$</span>
         </article>
         <article class="lesson-card">
           <h3>Bài 13. Sóng dừng</h3>
           <p>Giao thoa giữa sóng tới và sóng phản xạ trên cùng phương truyền. Đầu cố định phản xạ ngược pha; đầu tự do phản xạ cùng pha.</p>
-          <span class="formula-line">Hai đầu cố định: L = k·λ/2 (Bụng = k, Nút = k+1)</span>
-          <span class="formula-line">Một đầu tự do: L = (2k+1)·λ/4 (Bụng = Nút = k+1)</span>
-          <span class="formula-line">Nút – Nút = λ/2; Nút – Bụng = λ/4</span>
+          <span class="formula-line">Hai đầu cố định: $\displaystyle L = k\frac{\lambda}{2}$ (Bụng $= k$, Nút $= k + 1$)</span>
+          <span class="formula-line">Một đầu tự do: $\displaystyle L = (2k + 1)\frac{\lambda}{4}$ (Bụng $=$ Nút $= k + 1$)</span>
+          <span class="formula-line">Nút – Nút $= \dfrac{\lambda}{2}$; Nút – Bụng $= \dfrac{\lambda}{4}$</span>
         </article>
       </div>
     </section>
@@ -1175,6 +1189,20 @@
 
   <api-shim></api-shim>
   <script>
+    function renderMath(rootEl) {
+      if (!rootEl || typeof renderMathInElement !== `function`) return;
+      renderMathInElement(rootEl, {
+        delimiters: [
+          { left: `$$`, right: `$$`, display: true },
+          { left: `$`, right: `$`, display: false },
+          { left: `\\(`, right: `\\)`, display: false },
+          { left: `\\[`, right: `\\]`, display: true }
+        ],
+        throwOnError: false,
+        ignoredTags: [`script`, `noscript`, `style`, `textarea`, `pre`, `code`, `option`]
+      });
+    }
+
     // =========================================================================
     // 1. DATA BANK: 200 QUESTIONS (160 MCQ + 10 TRUE/FALSE + 30 SHORT ANSWER)
     // Exact ratios:
@@ -1204,33 +1232,33 @@
       [3,`B8`,`NB`,`LT`,`Khi sóng cơ truyền trên mặt nước, các phần tử nước sẽ:`,[`dao động tại chỗ quanh vị trí cân bằng của chúng.`,`bị cuốn trôi đi xa cùng với ngọn sóng.`,`chuyển động tròn đều dọc theo phương truyền sóng.`,`đứng yên hoàn toàn khi sóng đi qua.`],0,`Quá trình truyền sóng chỉ truyền trạng thái dao động và năng lượng, các phần tử vật chất chỉ dao động tại chỗ.`],
       [4,`B8`,`NB`,`LT`,`Biên độ sóng A là:`,[`độ cao hoặc độ sâu cực đại của một ngọn sóng so với mức cân bằng.`,`khoảng cách giữa hai ngọn sóng liên tiếp nhau.`,`thời gian để hai ngọn sóng liên tiếp đi qua một điểm.`,`quãng đường mà sóng truyền được trong một giây.`],0,`Biên độ sóng bằng biên độ dao động của phần tử môi trường (độ lệch cực đại so với vị trí cân bằng).`],
       [5,`B8`,`NB`,`LT`,`Chu kì T của sóng được định nghĩa là:`,[`khoảng thời gian để hai ngọn sóng liên tiếp chạy qua một điểm đang xét.`,`số ngọn sóng đi qua một điểm trong một đơn vị thời gian.`,`khoảng cách giữa hai ngọn sóng liên tiếp trên phương truyền.`,`thời gian sóng truyền từ nguồn đến điểm phản xạ.`],0,`Chu kì sóng bằng chu kì dao động của nguồn sóng, cũng là thời gian giữa hai ngọn sóng liên tiếp đi qua một điểm.`],
-      [6,`B8`,`NB`,`LT`,`Tần số f của sóng là:`,[`số ngọn sóng đi qua một điểm đang xét trong một đơn vị thời gian.`,`quãng đường sóng đi được trong một chu kì dao động.`,`độ cao cực đại của ngọn sóng so với mực nước yên lặng.`,`tỉ số giữa tốc độ truyền sóng và biên độ sóng.`],0,`Tần số f = 1/T là số dao động toàn phần (số ngọn sóng) thực hiện trong 1 giây.`],
-      [7,`B8`,`NB`,`LT`,`Bước sóng λ là khoảng cách giữa hai điểm:`,[`gần nhau nhất trên cùng phương truyền sóng dao động cùng pha.`,`bất kì trên cùng phương truyền sóng dao động ngược pha.`,`có li độ bằng không tại cùng một thời điểm.`,`gần nhau nhất trên phương truyền sóng dao động vuông pha.`],0,`Bước sóng là khoảng cách ngắn nhất giữa hai điểm trên cùng phương truyền sóng dao động cùng pha (hai ngọn sóng liên tiếp).`],
-      [8,`B8`,`NB`,`LT`,`Công thức liên hệ đúng giữa bước sóng λ, tốc độ truyền sóng v, chu kì T và tần số f là:`,[`λ = v·T = v/f`,`λ = v/T = v·f`,`v = λ·T = λ/f`,`f = v·λ = 1/T`],0,`Trong một chu kì T, sóng truyền đi được quãng đường bằng một bước sóng λ nên λ = v·T = v/f.`],
-      [9,`B8`,`NB`,`LT`,`Đơn vị đo cường độ sóng I trong hệ SI là:`,[`W/m²`,`J/m`,`W·m²`,`N/m²`],0,`Cường độ sóng I = E/(S·Δt) = P/S có đơn vị là W/m².`],
-      [10,`B8`,`NB`,`LT`,`Cường độ sóng I tại một điểm được định nghĩa là:`,[`năng lượng sóng truyền qua một đơn vị diện tích vuông góc phương truyền trong một đơn vị thời gian.`,`công suất toàn phần của nguồn sóng phát ra trong một chu kì.`,`tổng động năng và thế năng của một phần tử môi trường.`,`lực đàn hồi cực đại tác dụng lên một đơn vị chiều dài dây.`],0,`Theo định nghĩa, I = E / (S·Δt).`],
+      [6,`B8`,`NB`,`LT`,`Tần số f của sóng là:`,[`số ngọn sóng đi qua một điểm đang xét trong một đơn vị thời gian.`,`quãng đường sóng đi được trong một chu kì dao động.`,`độ cao cực đại của ngọn sóng so với mực nước yên lặng.`,`tỉ số giữa tốc độ truyền sóng và biên độ sóng.`],0,`Tần số $f = 1/T$ là số dao động toàn phần (số ngọn sóng) thực hiện trong 1 giây.`],
+      [7,`B8`,`NB`,`LT`,`Bước sóng $\\lambda$ là khoảng cách giữa hai điểm:`,[`gần nhau nhất trên cùng phương truyền sóng dao động cùng pha.`,`bất kì trên cùng phương truyền sóng dao động ngược pha.`,`có li độ bằng không tại cùng một thời điểm.`,`gần nhau nhất trên phương truyền sóng dao động vuông pha.`],0,`Bước sóng là khoảng cách ngắn nhất giữa hai điểm trên cùng phương truyền sóng dao động cùng pha (hai ngọn sóng liên tiếp).`],
+      [8,`B8`,`NB`,`LT`,`Công thức liên hệ đúng giữa bước sóng $\\lambda$, tốc độ truyền sóng v, chu kì T và tần số f là:`,[`$\\lambda = v\\cdot T = v/f$`,`$\\lambda = v/T = v\\cdot f$`,`$v = \\lambda\\cdot T = \\lambda/f$`,`$f = v\\cdot \\lambda = 1/T$`],0,`Trong một chu kì T, sóng truyền đi được quãng đường bằng một bước sóng $\\lambda$ nên $\\lambda = v\\cdot T = v/f$.`],
+      [9,`B8`,`NB`,`LT`,`Đơn vị đo cường độ sóng I trong hệ SI là:`,[`$\\text{W/m}^2$`,`J/m`,`$\\text{W}\\cdot\\text{m}^2$`,`$\\text{N/m}^2$`],0,`Cường độ sóng $I = E/(S\\cdot \\Delta t) = P/S$ có đơn vị là $\\text{W/m}^2$.`],
+      [10,`B8`,`NB`,`LT`,`Cường độ sóng I tại một điểm được định nghĩa là:`,[`năng lượng sóng truyền qua một đơn vị diện tích vuông góc phương truyền trong một đơn vị thời gian.`,`công suất toàn phần của nguồn sóng phát ra trong một chu kì.`,`tổng động năng và thế năng của một phần tử môi trường.`,`lực đàn hồi cực đại tác dụng lên một đơn vị chiều dài dây.`],0,`Theo định nghĩa, $I = E / (S\\cdot \\Delta t)$.`],
       [11,`B8`,`NB`,`LT`,`Khi sóng cơ truyền từ môi trường này sang môi trường khác, đại lượng nào sau đây KHÔNG thay đổi?`,[`Tần số và chu kì của sóng.`,`Tốc độ truyền sóng.`,`Bước sóng.`,`Cả tốc độ truyền sóng và bước sóng.`],0,`Tần số và chu kì sóng chỉ phụ thuộc vào nguồn phát nên không đổi khi truyền qua các môi trường khác nhau.`],
       [12,`B8`,`NB`,`LT`,`Trong một môi trường đồng tính và đẳng hướng, khi có sóng hình sin truyền qua, đại lượng nào biến thiên điều hòa theo thời gian đối với mỗi phần tử?`,[`Li độ dao động của phần tử.`,`Tốc độ truyền sóng.`,`Bước sóng.`,`Tần số của sóng.`],0,`Tốc độ truyền sóng, bước sóng và tần số là hằng số; li độ u của từng phần tử biến thiên điều hòa theo thời gian.`],
-      [13,`B8`,`NB`,`LT`,`Trên cùng một phương truyền sóng, hai phần tử môi trường dao động cùng pha khi khoảng cách giữa chúng bằng:`,[`d = kλ (với k = 1, 2, 3...)`,`d = (2k + 1)λ/2`,`d = (2k + 1)λ/4`,`d = kλ/3`],0,`Độ lệch pha Δφ = 2πd/λ = 2kπ ⇒ d = kλ.`],
-      [14,`B8`,`NB`,`LT`,`Khoảng cách ngắn nhất giữa hai điểm trên cùng phương truyền sóng dao động ngược pha nhau là:`,[`λ/2`,`λ`,`λ/4`,`2λ`],0,`Ngược pha khi d = (k + 0,5)λ, khoảng cách nhỏ nhất ứng với k = 0 là λ/2.`],
-      [15,`B8`,`NB`,`LT`,`Biểu thức cường độ sóng cầu phát ra từ nguồn đẳng hướng công suất P tại điểm cách nguồn khoảng R là:`,[`I = P / (4πR²)`,`I = P / (2πR)`,`I = P·4πR²`,`I = P / R`],0,`Năng lượng phân bố đều trên mặt cầu diện tích S = 4πR² nên I = P / (4πR²).`],
-      [16,`B8`,`NB`,`LT`,`Phương trình sóng truyền theo chiều dương trục Ox từ nguồn u₀ = Acos(ωt) có dạng:`,[`u(x, t) = Acos(ωt − 2πx/λ)`,`u(x, t) = Acos(ωt + 2πx/λ)`,`u(x, t) = Asin(ωt − πx/λ)`,`u(x, t) = Acos(ωt − x/λ)`],0,`Điểm có tọa độ x > 0 dao động trễ pha hơn nguồn một góc 2πx/λ.`],
+      [13,`B8`,`NB`,`LT`,`Trên cùng một phương truyền sóng, hai phần tử môi trường dao động cùng pha khi khoảng cách giữa chúng bằng:`,[`d = $k\\lambda$ (với $k = 1$, 2, 3...)`,`d = (2k + 1)$\\lambda/2$`,`d = (2k + 1)$\\lambda/4$`,`d = $k\\lambda$/3`],0,`Độ lệch pha $\\Delta \\varphi = 2\\pi d/\\lambda = 2k\\pi \\Rightarrow d = k\\lambda$.`],
+      [14,`B8`,`NB`,`LT`,`Khoảng cách ngắn nhất giữa hai điểm trên cùng phương truyền sóng dao động ngược pha nhau là:`,[`$\\lambda/2$`,`$\\lambda$`,`$\\lambda/4$`,`$2\\lambda$`],0,`Ngược pha khi d = (k + 0,5)$\\lambda$, khoảng cách nhỏ nhất ứng với $k = 0$ là $\\lambda/2$.`],
+      [15,`B8`,`NB`,`LT`,`Biểu thức cường độ sóng cầu phát ra từ nguồn đẳng hướng công suất P tại điểm cách nguồn khoảng R là:`,[`$I = P / (4\\pi R^{2})$`,`$I = P / (2\\pi R)$`,`$I = P\\cdot 4\\pi R^{2}$`,`$I = P / R$`],0,`Năng lượng phân bố đều trên mặt cầu diện tích S = 4πR² nên $I = P / (4\\pi R^{2})$.`],
+      [16,`B8`,`NB`,`LT`,`Phương trình sóng truyền theo chiều dương trục Ox từ nguồn $u_{0} = A\\cos(\\omega t)$ có dạng:`,[`$u(x, t) = A\\cos(\\omega t - 2\\pi x/\\lambda)$`,`$u(x, t) = A\\cos(\\omega t + 2\\pi x/\\lambda)$`,`$u(x, t) = A\\sin(\\omega t - \\pi x/\\lambda)$`,`$u(x, t) = A\\cos(\\omega t - x/\\lambda)$`],0,`Điểm có tọa độ x > 0 dao động trễ pha hơn nguồn một góc 2πx/$\\lambda$.`],
       [17,`B8`,`NB`,`LT`,`Tốc độ truyền sóng cơ phụ thuộc vào yếu tố nào sau đây?`,[`Tính chất đàn hồi, mật độ và nhiệt độ của môi trường truyền.`,`Biên độ dao động của nguồn phát sóng.`,`Pha ban đầu của dao động tại nguồn.`,`Thời gian quan sát sóng truyền.`],0,`Tốc độ truyền sóng là đặc trưng của môi trường (mật độ, tính đàn hồi, nhiệt độ, áp suất).`],
-      [18,`B8`,`NB`,`LT`,`Trên đồ thị li độ – khoảng cách (u – x) tại một thời điểm, khoảng cách giữa hai đỉnh sóng liên tiếp bằng:`,[`1 bước sóng λ.`,`nửa bước sóng λ/2.`,`2 bước sóng 2λ.`,`1 chu kì T.`],0,`Trên trục tọa độ không gian x, khoảng cách giữa hai đỉnh sóng liên tiếp chính là bước sóng λ.`],
-      [19,`B8`,`NB`,`LT`,`Trên đồ thị li độ – thời gian (u – t) của một phần tử sóng, khoảng thời gian giữa hai đỉnh sóng liên tiếp bằng:`,[`1 chu kì T.`,`1 bước sóng λ.`,`nửa chu kì T/2.`,`tần số f.`],0,`Trên trục thời gian t, khoảng thời gian lặp lại trạng thái tương tự gần nhất là chu kì T.`],
-      [20,`B8`,`NB`,`LT`,`So sánh tốc độ truyền sóng v và tốc độ dao động v_pt của phần tử môi trường trong sóng hình sin:`,[`v là hằng số trong môi trường đồng tính, còn v_pt biến thiên điều hòa theo thời gian.`,`Cả v và v_pt luôn bằng nhau tại mọi thời điểm.`,`v biến thiên điều hòa, còn v_pt không đổi.`,`Cả v và v_pt luôn bằng không.`],0,`Sóng truyền đều với tốc độ v = λf, còn mỗi phần tử dao động điều hòa với vận tốc biến thiên theo thời gian.`],
-      [21,`B8`,`NB`,`BT`,`Một sóng cơ hình sin có chu kì T = 0,2 s truyền trong môi trường với tốc độ v = 1,5 m/s. Bước sóng là:`,[`0,3 m`,`7,5 m`,`3,0 m`,`0,13 m`],0,`λ = v·T = 1,5 × 0,2 = 0,3 m.`],
-      [22,`B8`,`NB`,`BT`,`Một sóng âm tần số 200 Hz lan truyền trong nước với tốc độ 1500 m/s. Bước sóng trong nước là:`,[`7,5 m`,`75,0 m`,`3,0 km`,`0,133 m`],0,`λ = v/f = 1500 / 200 = 7,5 m.`],
+      [18,`B8`,`NB`,`LT`,`Trên đồ thị li độ – khoảng cách (u – x) tại một thời điểm, khoảng cách giữa hai đỉnh sóng liên tiếp bằng:`,[`1 bước sóng $\\lambda$.`,`nửa bước sóng $\\lambda/2$.`,`2 bước sóng $2\\lambda$.`,`1 chu kì T.`],0,`Trên trục tọa độ không gian x, khoảng cách giữa hai đỉnh sóng liên tiếp chính là bước sóng $\\lambda$.`],
+      [19,`B8`,`NB`,`LT`,`Trên đồ thị li độ – thời gian (u – t) của một phần tử sóng, khoảng thời gian giữa hai đỉnh sóng liên tiếp bằng:`,[`1 chu kì T.`,`1 bước sóng $\\lambda$.`,`nửa chu kì $T/2$.`,`tần số f.`],0,`Trên trục thời gian t, khoảng thời gian lặp lại trạng thái tương tự gần nhất là chu kì T.`],
+      [20,`B8`,`NB`,`LT`,`So sánh tốc độ truyền sóng v và tốc độ dao động v_pt của phần tử môi trường trong sóng hình sin:`,[`v là hằng số trong môi trường đồng tính, còn v_pt biến thiên điều hòa theo thời gian.`,`Cả v và v_pt luôn bằng nhau tại mọi thời điểm.`,`v biến thiên điều hòa, còn v_pt không đổi.`,`Cả v và v_pt luôn bằng không.`],0,`Sóng truyền đều với tốc độ $v = \\lambda f$, còn mỗi phần tử dao động điều hòa với vận tốc biến thiên theo thời gian.`],
+      [21,`B8`,`NB`,`BT`,`Một sóng cơ hình sin có chu kì $T = 0{,}2\\text{ s}$ truyền trong môi trường với tốc độ $v = 1{,}5\\text{ m/s}$. Bước sóng là:`,[`0,3 m`,`7,5 m`,`3,0 m`,`0,13 m`],0,`$\\lambda$ = v·$T = 1{,}5$ × 0,2 = 0,3 m.`],
+      [22,`B8`,`NB`,`BT`,`Một sóng âm tần số 200 Hz lan truyền trong nước với tốc độ 1500 m/s. Bước sóng trong nước là:`,[`7,5 m`,`75,0 m`,`3,0 km`,`0,133 m`],0,`$\\lambda = v/f$ = 1500 / 200 = 7,5 m.`],
       [23,`B8`,`TH`,`LT`,`Một sóng hình sin truyền trên sợi dây từ trái sang phải. Tại thời điểm xét, một điểm nằm ở sườn trước (phía hướng sóng truyền tới) của một ngọn sóng có xu hướng:`,[`chuyển động đi lên.`,`chuyển động đi xuống.`,`đứng yên tại đỉnh sóng.`,`chuyển động sang phải theo sóng.`],0,`Theo quy tắc truyền sóng, sóng truyền từ trái sang phải thì sườn trước đi lên, sườn sau đi xuống.`],
-      [24,`B8`,`TH`,`LT`,`Hai điểm M, N trên cùng phương truyền sóng cách nhau d = λ/4. Độ lệch pha dao động giữa M và N bằng:`,[`π/2 rad (vuông pha)`,`π rad (ngược pha)`,`2π rad (cùng pha)`,`π/4 rad`],0,`Δφ = 2πd/λ = 2π(λ/4)/λ = π/2 rad.`],
-      [25,`B8`,`TH`,`LT`,`Nếu tần số của nguồn sóng tăng gấp đôi trong cùng một môi trường đồng tính thì:`,[`tốc độ truyền sóng không đổi và bước sóng giảm một nửa.`,`tốc độ truyền sóng tăng gấp đôi và bước sóng không đổi.`,`cả tốc độ và bước sóng đều tăng gấp đôi.`,`tốc độ giảm một nửa và bước sóng tăng gấp đôi.`],0,`Trong môi trường xác định, v không đổi; λ = v/f nên f tăng 2 lần thì λ giảm 2 lần.`],
-      [26,`B8`,`TH`,`BT`,`Một người ngồi ở bờ biển quan sát thấy 5 ngọn sóng đi qua trước mặt trong thời gian 10 s. Chu kì sóng biển là:`,[`2,5 s`,`2,0 s`,`5,0 s`,`0,4 s`],0,`5 ngọn sóng liên tiếp ứng với 4 chu kì: 4T = 10 s ⇒ T = 2,5 s.`],
-      [27,`B8`,`TH`,`BT`,`Một sóng cơ truyền dọc trục Ox có phương trình u = 4cos(20πt − πx) (cm, s, m). Tần số của sóng bằng:`,[`10 Hz`,`20 Hz`,`5 Hz`,`15 Hz`],0,`ω = 20π rad/s ⇒ f = ω/(2π) = 10 Hz.`],
-      [28,`B8`,`TH`,`BT`,`Một người quan sát chiếc phao trên mặt biển nhô cao 10 lần trong 36 s, khoảng cách hai đỉnh sóng lân cận là 10 m. Tốc độ truyền sóng là:`,[`2,5 m/s`,`2,8 m/s`,`5,0 m/s`,`10 m/s`],0,`9T = 36 s ⇒ T = 4 s. Với λ = 10 m ⇒ v = λ/T = 10/4 = 2,5 m/s.`],
-      [29,`B8`,`TH`,`BT`,`Một nguồn điểm O phát sóng âm đẳng hướng trong môi trường không hấp thụ. Điểm A có cường độ âm gấp 4 lần điểm B. Tỉ số khoảng cách r_B / r_A bằng:`,[`2`,`4`,`0,5`,`16`],0,`I ∝ 1/r² ⇒ I_A/I_B = (r_B/r_A)² = 4 ⇒ r_B/r_A = 2.`],
-      [30,`B8`,`VD`,`LT`,`Khi một cơn sóng thần ngoài khơi di chuyển vào vùng nước nông gần bờ, tốc độ truyền sóng giảm mạnh trong khi năng lượng gần như bảo toàn, hệ quả là:`,[`bước sóng giảm và biên độ sóng tăng vọt gây sóng cao dữ dội.`,`tần số sóng tăng lên làm chu kì bằng không.`,`biên độ sóng giảm về không trước khi vào bờ.`,`bước sóng tăng lên rất lớn và sóng tan biến.`],0,`Vì f không đổi và v giảm nên λ = v/f giảm; năng lượng tập trung vào cột nước ngắn và nông làm biên độ A tăng vọt.`],
-      [31,`B8`,`VD`,`BT`,`Trên mặt nước, gợn lồi thứ nhất cách gợn lồi thứ 5 (cùng phía nguồn) là 0,5 m; tần số nguồn là 120 Hz. Tốc độ truyền sóng là:`,[`15 m/s`,`30 m/s`,`12 m/s`,`25 m/s`],0,`5 gợn lồi liên tiếp cách nhau 4λ = 0,5 m ⇒ λ = 0,125 m ⇒ v = λ·f = 0,125 × 120 = 15 m/s.`],
-      [32,`B8`,`VD`,`BT`,`Một sóng cơ tần số 400 Hz truyền trong không khí với tốc độ 200 m/s từ M đến N. Biết M cách nguồn 45 cm và N ngược pha với M. Khoảng cách từ nguồn đến N có thể bằng:`,[`70 cm`,`50 cm`,`95 cm`,`65 cm`],0,`λ = v/f = 200/400 = 0,5 m = 50 cm. M và N ngược pha nên d₂ − d₁ = (k + 0,5)λ = 25 cm (với k = 0) ⇒ d₂ = 45 + 25 = 70 cm.`],
+      [24,`B8`,`TH`,`LT`,`Hai điểm M, N trên cùng phương truyền sóng cách nhau d = $\\lambda/4$. Độ lệch pha dao động giữa M và N bằng:`,[`$\\pi/2$ rad (vuông pha)`,`$\\pi$ rad (ngược pha)`,`$2\\pi$ rad (cùng pha)`,`$\\pi/4$ rad`],0,`$\\Delta \\varphi = 2\\pi d/\\lambda = 2\\pi(\\lambda/4)/\\lambda = \\pi/2 rad$.`],
+      [25,`B8`,`TH`,`LT`,`Nếu tần số của nguồn sóng tăng gấp đôi trong cùng một môi trường đồng tính thì:`,[`tốc độ truyền sóng không đổi và bước sóng giảm một nửa.`,`tốc độ truyền sóng tăng gấp đôi và bước sóng không đổi.`,`cả tốc độ và bước sóng đều tăng gấp đôi.`,`tốc độ giảm một nửa và bước sóng tăng gấp đôi.`],0,`Trong môi trường xác định, v không đổi; $\\lambda = v/f$ nên f tăng 2 lần thì $\\lambda$ giảm 2 lần.`],
+      [26,`B8`,`TH`,`BT`,`Một người ngồi ở bờ biển quan sát thấy 5 ngọn sóng đi qua trước mặt trong thời gian 10 s. Chu kì sóng biển là:`,[`2,5 s`,`2,0 s`,`5,0 s`,`0,4 s`],0,`5 ngọn sóng liên tiếp ứng với 4 chu kì: 4$T = 10\\text{ s}$ ⇒ $T = 2{,}5\\text{ s}$.`],
+      [27,`B8`,`TH`,`BT`,`Một sóng cơ truyền dọc trục Ox có phương trình $u = \\cos(20\\pi t - \\pi x)$ (cm, s, m). Tần số của sóng bằng:`,[`10 Hz`,`20 Hz`,`5 Hz`,`15 Hz`],0,`$\\omega$ = 20$\\pi$ rad/s ⇒ f = $\\omega$/($2\\pi$) = 10 Hz.`],
+      [28,`B8`,`TH`,`BT`,`Một người quan sát chiếc phao trên mặt biển nhô cao 10 lần trong 36 s, khoảng cách hai đỉnh sóng lân cận là 10 m. Tốc độ truyền sóng là:`,[`2,5 m/s`,`2,8 m/s`,`5,0 m/s`,`10 m/s`],0,`9$T = 36\\text{ s}$ ⇒ $T = 4\\text{ s}$. Với $\\lambda = 10\\text{ m}$ ⇒ $v = \\lambda/T$ = 10/4 = 2,5 m/s.`],
+      [29,`B8`,`TH`,`BT`,`Một nguồn điểm O phát sóng âm đẳng hướng trong môi trường không hấp thụ. Điểm A có cường độ âm gấp 4 lần điểm B. Tỉ số khoảng cách $r_B / r_A$ bằng:`,[`2`,`4`,`0,5`,`16`],0,`$I \\propto 1/r^{2}$ ⇒ $I_A/I_B = (r_B/r_A)^{2} = 4$ ⇒ $r_B/r_A = 2$.`],
+      [30,`B8`,`VD`,`LT`,`Khi một cơn sóng thần ngoài khơi di chuyển vào vùng nước nông gần bờ, tốc độ truyền sóng giảm mạnh trong khi năng lượng gần như bảo toàn, hệ quả là:`,[`bước sóng giảm và biên độ sóng tăng vọt gây sóng cao dữ dội.`,`tần số sóng tăng lên làm chu kì bằng không.`,`biên độ sóng giảm về không trước khi vào bờ.`,`bước sóng tăng lên rất lớn và sóng tan biến.`],0,`Vì f không đổi và v giảm nên $\\lambda = v/f$ giảm; năng lượng tập trung vào cột nước ngắn và nông làm biên độ A tăng vọt.`],
+      [31,`B8`,`VD`,`BT`,`Trên mặt nước, gợn lồi thứ nhất cách gợn lồi thứ 5 (cùng phía nguồn) là 0,5 m; tần số nguồn là 120 Hz. Tốc độ truyền sóng là:`,[`15 m/s`,`30 m/s`,`12 m/s`,`25 m/s`],0,`5 gợn lồi liên tiếp cách nhau 4$\\lambda = 0{,}5\\text{ m}$ ⇒ $\\lambda = 0{,}125\\text{ m}$ ⇒ $v = \\lambda\\cdot f$ = 0,125 × 120 = 15 m/s.`],
+      [32,`B8`,`VD`,`BT`,`Một sóng cơ tần số 400 Hz truyền trong không khí với tốc độ 200 m/s từ M đến N. Biết M cách nguồn 45 cm và N ngược pha với M. Khoảng cách từ nguồn đến N có thể bằng:`,[`70 cm`,`50 cm`,`95 cm`,`65 cm`],0,`$\\lambda = v/f$ = 200/400 = 0,5 $m = 50\\text{ cm}$. M và N ngược pha nên $d_{2} - d_{1} = (k + 0{,}5)\\lambda$ = 25 cm (với $k = 0$) ⇒ $d_{2} = 45$ + 25 = 70 cm.`],
 
       // --- BÀI 9: SÓNG NGANG, SÓNG DỌC & SÓNG ÂM (28 MCQ: 20 NB, 6 TH, 2 VD; 24 LT, 4 BT) ---
       [33,`B9`,`NB`,`LT`,`Sóng ngang là sóng có phương dao động của các phần tử môi trường:`,[`vuông góc với phương truyền sóng.`,`trùng với phương truyền sóng.`,`hợp với phương truyền sóng góc 45°.`,`luôn theo phương nằm ngang.`],0,`Định nghĩa: Sóng ngang có phương dao động vuông góc với phương truyền sóng.`],
@@ -1242,143 +1270,143 @@
       [39,`B9`,`NB`,`LT`,`Quá trình truyền sóng là quá trình:`,[`truyền năng lượng và truyền pha dao động.`,`vận chuyển các phần tử vật chất đi xa.`,`làm thay đổi khối lượng môi trường.`,`chuyển hóa toàn bộ cơ năng thành nhiệt năng.`],0,`Mọi sóng mang năng lượng đi xa mà không mang các phần tử vật chất đi cùng.`],
       [40,`B9`,`NB`,`LT`,`Điểm khác biệt căn bản giữa chuyển động của sóng và chuyển động của hạt là:`,[`sóng mang năng lượng đi xa mà không mang vật chất đi cùng.`,`sóng luôn đi theo đường cong còn hạt đi thẳng.`,`sóng chỉ tồn tại trong chân không.`,`sóng không có tốc độ xác định.`],0,`Sóng truyền năng lượng qua dao động tại chỗ của phần tử; chuyển động hạt kéo theo vật chất di chuyển.`],
       [41,`B9`,`NB`,`LT`,`Âm thanh mà tai người nghe được có tần số nằm trong khoảng:`,[`từ 16 Hz đến 20 000 Hz.`,`nhỏ hơn 16 Hz.`,`lớn hơn 20 000 Hz.`,`từ 100 Hz đến 1 000 Hz.`],0,`Sóng âm nghe được (âm thanh) có tần số từ 16 Hz đến 20 000 Hz.`],
-      [42,`B9`,`NB`,`LT`,`Sóng cơ học có tần số nhỏ hơn 16 Hz được gọi là:`,[`hạ âm và tai người không nghe được.`,`siêu âm và tai người nghe được.`,`nhạc âm.`,`sóng điện từ.`],0,`Sóng cơ có f < 16 Hz là hạ âm, vượt dưới ngưỡng nghe của người (voi, chim bồ câu có thể nghe).`],
-      [43,`B9`,`NB`,`LT`,`Sóng cơ học có tần số lớn hơn 20 000 Hz được gọi là:`,[`siêu âm và tai người không nghe được.`,`hạ âm và tai người nghe được.`,`âm nghe được.`,`tạp âm.`],0,`Sóng cơ có f > 20 000 Hz là siêu âm (dơi, cá heo, chó có thể nghe được).`],
-      [44,`B9`,`NB`,`LT`,`Loài vật nào sau đây có thể phát và cảm nhận được sóng siêu âm để định vị?`,[`Dơi và cá heo.`,`Voi và tê giác.`,`Chim bồ câu.`,`Ếch nhái.`],0,`Dơi và cá heo dùng sóng siêu âm (f > 20 000 Hz) để săn mồi và định vị.`],
+      [42,`B9`,`NB`,`LT`,`Sóng cơ học có tần số nhỏ hơn 16 Hz được gọi là:`,[`hạ âm và tai người không nghe được.`,`siêu âm và tai người nghe được.`,`nhạc âm.`,`sóng điện từ.`],0,`Sóng cơ có $f < 16 Hz$ là hạ âm, vượt dưới ngưỡng nghe của người (voi, chim bồ câu có thể nghe).`],
+      [43,`B9`,`NB`,`LT`,`Sóng cơ học có tần số lớn hơn 20 000 Hz được gọi là:`,[`siêu âm và tai người không nghe được.`,`hạ âm và tai người nghe được.`,`âm nghe được.`,`tạp âm.`],0,`Sóng cơ có $f > 20 000 Hz$ là siêu âm (dơi, cá heo, chó có thể nghe được).`],
+      [44,`B9`,`NB`,`LT`,`Loài vật nào sau đây có thể phát và cảm nhận được sóng siêu âm để định vị?`,[`Dơi và cá heo.`,`Voi và tê giác.`,`Chim bồ câu.`,`Ếch nhái.`],0,`Dơi và cá heo dùng sóng siêu âm ($f > 20 000 Hz$) để săn mồi và định vị.`],
       [45,`B9`,`NB`,`LT`,`Trong chất khí (không khí) và chất lỏng, sóng âm chỉ có thể là:`,[`sóng dọc.`,`sóng ngang.`,`sóng dừng cố định.`,`sóng điện từ.`],0,`Trong chất khí và lòng chất lỏng chỉ truyền được sóng dọc.`],
       [46,`B9`,`NB`,`LT`,`Khi một nhạc công gảy dây đàn mạnh hơn (tăng biên độ dao động, giữ nguyên tần số), tai ta nghe thấy âm:`,[`to hơn vì biên độ dao động của màng nhĩ tăng lên.`,`cao hơn vì tần số màng nhĩ tăng.`,`trầm hơn.`,`nhỏ hơn.`],0,`Biên độ sóng âm quyết định độ to của âm; biên độ càng lớn, âm nghe càng to.`],
       [47,`B9`,`NB`,`LT`,`Tần số của sóng âm quyết định trực tiếp đến đặc trưng sinh lí nào của âm thanh?`,[`Độ cao của âm.`,`Độ to của âm.`,`Phương truyền âm.`,`Tốc độ truyền âm.`],0,`Tần số càng lớn thì âm nghe càng cao (thanh); tần số nhỏ thì âm trầm.`],
       [48,`B9`,`NB`,`LT`,`Tốc độ truyền âm có giá trị lớn nhất trong môi trường nào sau đây?`,[`Nhôm (chất rắn).`,`Nước biển (chất lỏng).`,`Khí ôxi.`,`Khí hiđrô.`],0,`Tốc độ truyền âm tuân theo thứ tự: chất rắn > chất lỏng > chất khí.`],
       [49,`B9`,`NB`,`LT`,`Trong phòng thu âm hoặc rạp chiếu phim, người ta ốp tường bằng xốp, bông, nỉ vì chúng:`,[`hấp thụ năng lượng sóng âm tốt giúp cách âm và giảm tiếng vang.`,`phản xạ hoàn toàn sóng âm.`,`làm tăng tốc độ truyền âm lên nhiều lần.`,`biến siêu âm thành hạ âm.`],0,`Vật liệu xốp, mềm hấp thụ mạnh năng lượng dao động âm nên tiêu âm hiệu quả.`],
       [50,`B9`,`NB`,`LT`,`Trong bài thực hành đo tần số sóng âm bằng dao động kí điện tử, bộ phận biến đổi dao động âm thành tín hiệu điện là:`,[`Micrô.`,`Ampe kế nhiệt.`,`Nguồn điện một chiều.`,`Thước đo chiều dài.`],0,`Micrô chuyển đổi dao động cơ học của màng thu âm thành tín hiệu điện có cùng tần số.`],
-      [51,`B9`,`NB`,`LT`,`Trên màn hình dao động kí điện tử khi khảo sát sóng âm, nếu đo được chu kì của đồ thị tín hiệu là T thì tần số là:`,[`f = 1/T`,`f = 2πT`,`f = T/2`,`f = T²`],0,`Tần số của sóng âm bằng nghịch đảo của chu kì lặp lại trên dao động kí: f = 1/T.`],
-      [52,`B9`,`NB`,`BT`,`Một lá thép mỏng dao động với chu kì T = 0,08 s. Âm do lá thép phát ra là:`,[`hạ âm (f = 12,5 Hz).`,`âm nghe được.`,`siêu âm.`,`sóng điện từ.`],0,`f = 1 / 0,08 = 12,5 Hz < 16 Hz nên đây là sóng hạ âm.`],
-      [53,`B9`,`TH`,`LT`,`Trong một trận động đất, trạm địa chấn ở xa tâm chấn luôn ghi nhận sóng dọc (P) tới trước sóng ngang (S) vì:`,[`trong cùng môi trường đất đá rắn, tốc độ truyền sóng dọc lớn hơn tốc độ truyền sóng ngang.`,`sóng dọc không cần môi trường truyền.`,`sóng ngang chỉ truyền trong khí quyển.`,`sóng dọc có bước sóng bằng không.`],0,`Trong chất rắn, v_P > v_S nên sóng P luôn truyền tới trạm đo sớm hơn sóng S.`],
-      [54,`B9`,`TH`,`LT`,`Khi sóng âm truyền từ không khí vào nước thì:`,[`tần số không đổi, tốc độ truyền âm tăng nên bước sóng tăng.`,`tần số tăng, tốc độ không đổi.`,`tốc độ giảm nên bước sóng giảm.`,`cả tần số, tốc độ và bước sóng đều không đổi.`],0,`f không đổi theo môi trường; v_nước (~1480 m/s) > v_không khí (~340 m/s) nên λ = v/f tăng.`],
+      [51,`B9`,`NB`,`LT`,`Trên màn hình dao động kí điện tử khi khảo sát sóng âm, nếu đo được chu kì của đồ thị tín hiệu là T thì tần số là:`,[`$f = 1/T$`,`f = 2πT`,`f = $T/2$`,`f = T²`],0,`Tần số của sóng âm bằng nghịch đảo của chu kì lặp lại trên dao động kí: $f = 1/T$.`],
+      [52,`B9`,`NB`,`BT`,`Một lá thép mỏng dao động với chu kì $T = 0{,}08\\text{ s}$. Âm do lá thép phát ra là:`,[`hạ âm ($f = 12{,}5\\text{ Hz}$).`,`âm nghe được.`,`siêu âm.`,`sóng điện từ.`],0,`$f = 1$ / 0,08 = 12,5 Hz < 16 Hz nên đây là sóng hạ âm.`],
+      [53,`B9`,`TH`,`LT`,`Trong một trận động đất, trạm địa chấn ở xa tâm chấn luôn ghi nhận sóng dọc (P) tới trước sóng ngang (S) vì:`,[`trong cùng môi trường đất đá rắn, tốc độ truyền sóng dọc lớn hơn tốc độ truyền sóng ngang.`,`sóng dọc không cần môi trường truyền.`,`sóng ngang chỉ truyền trong khí quyển.`,`sóng dọc có bước sóng bằng không.`],0,`Trong chất rắn, $v_P > v_S$ nên sóng P luôn truyền tới trạm đo sớm hơn sóng S.`],
+      [54,`B9`,`TH`,`LT`,`Khi sóng âm truyền từ không khí vào nước thì:`,[`tần số không đổi, tốc độ truyền âm tăng nên bước sóng tăng.`,`tần số tăng, tốc độ không đổi.`,`tốc độ giảm nên bước sóng giảm.`,`cả tần số, tốc độ và bước sóng đều không đổi.`],0,`f không đổi theo môi trường; $v_{\\text{nước}} (~1480 m/s) > v_không khí (~340 m/s)$ nên $\\lambda = v/f$ tăng.`],
       [55,`B9`,`TH`,`LT`,`Khi đi tàu hỏa hoặc nằm áp tai xuống đường ray, ta nghe thấy tiếng còi hoặc tiếng bánh tàu trước khi nghe qua không khí vì:`,[`tốc độ truyền âm trong thép lớn hơn nhiều lần trong không khí.`,`thép khuếch đại tần số lên vùng siêu âm.`,`không khí không truyền được sóng âm.`,`âm trong thép không bị suy giảm theo thời gian.`],0,`Trong thép v ≈ 5000 m/s còn trong không khí v ≈ 340 m/s.`],
       [56,`B9`,`TH`,`LT`,`Vì sao các phi hành gia ngoài khoảng không vũ trụ (chân không) không thể nói chuyện trực tiếp bằng âm thanh?`,[`Vì âm thanh là sóng cơ cần môi trường vật chất đàn hồi để lan truyền, không truyền được trong chân không.`,`Vì không gian quá lạnh làm tần số giảm về không.`,`Vì sóng âm bị ánh sáng Mặt Trời phản xạ hết.`,`Vì trọng lực yếu làm dây thanh quản không rung.`],0,`Chân không không có các phần tử vật chất liên kết nên sóng cơ không thể lan truyền.`],
-      [57,`B9`,`TH`,`BT`,`Một người đứng gần chân núi hét lớn, sau 7 s nghe thấy tiếng vang vọng lại. Biết tốc độ âm trong không khí là 330 m/s. Khoảng cách từ người đó đến vách núi là:`,[`1155 m`,`2310 m`,`4620 m`,`577,5 m`],0,`Âm đi và về mất 7 s ⇒ 2d = v·t ⇒ d = 330 × 7 / 2 = 1155 m.`],
+      [57,`B9`,`TH`,`BT`,`Một người đứng gần chân núi hét lớn, sau 7 s nghe thấy tiếng vang vọng lại. Biết tốc độ âm trong không khí là 330 m/s. Khoảng cách từ người đó đến vách núi là:`,[`1155 m`,`2310 m`,`4620 m`,`577,5 m`],0,`Âm đi và về mất 7 s ⇒ 2d = v·t ⇒ $d = 330$ × 7 / 2 = 1155 m.`],
       [58,`B9`,`TH`,`BT`,`Một tàu khảo sát phát tín hiệu siêu âm thẳng đứng xuống đáy biển, sau 0,8 s nhận được tín hiệu phản xạ. Tốc độ siêu âm trong nước là 1600 m/s. Độ sâu đáy biển là:`,[`640 m`,`1280 m`,`320 m`,`2000 m`],0,`d = v·t / 2 = 1600 × 0,8 / 2 = 640 m.`],
       [59,`B9`,`VD`,`LT`,`Khi khảo sát một âm thoa bằng dao động kí điện tử, nếu giữ nguyên thang thời gian (time/div) mà vặn núm khuếch đại biên độ (volt/div) nhỏ đi một nửa thì trên màn hình:`,[`chiều cao đỉnh sóng tăng gấp đôi, số chu kì trên màn hình không đổi.`,`số chu kì trên màn hình tăng gấp đôi.`,`đồ thị biến mất.`,`chu kì tăng gấp đôi.`],0,`Giảm hệ số V/div làm biên độ hiển thị theo phương thẳng đứng cao gấp đôi, còn trục thời gian giữ nguyên.`],
-      [60,`B9`,`VD`,`BT`,`Trên màn hình dao động kí với thang thời gian 1 ms/ô, một chu kì hoàn chỉnh của sóng âm chiếm đúng 2,5 ô ngang. Tần số của sóng âm này là:`,[`400 Hz`,`250 Hz`,`1000 Hz`,`2,5 kHz`],0,`T = 2,5 × 1 ms = 2,5 × 10⁻³ s ⇒ f = 1/T = 400 Hz.`],
+      [60,`B9`,`VD`,`BT`,`Trên màn hình dao động kí với thang thời gian 1 ms/ô, một chu kì hoàn chỉnh của sóng âm chiếm đúng 2,5 ô ngang. Tần số của sóng âm này là:`,[`400 Hz`,`250 Hz`,`1000 Hz`,`2,5 kHz`],0,`$T = 2{,}5$ × 1 ms = $2{,}5 \\times 10^{-3}\\text{ s}$ ⇒ $f = 1/T$ = 400 Hz.`],
 
       // --- BÀI 11: SÓNG ĐIỆN TỪ (28 MCQ: 20 NB, 6 TH, 2 VD; 24 LT, 4 BT) ---
       [61,`B11`,`NB`,`LT`,`Sóng điện từ là:`,[`điện từ trường biến thiên lan truyền trong không gian.`,`sóng cơ học có biên độ rất lớn.`,`sóng dọc truyền trong môi trường chất khí.`,`dòng chuyển dời có hướng của các êlectron.`],0,`Sóng điện từ là sự lan truyền của điện từ trường biến thiên trong không gian.`],
       [62,`B11`,`NB`,`LT`,`Trong sóng điện từ, tại một điểm bất kì trên phương truyền sóng, vectơ cường độ điện trường E và vectơ cảm ứng từ B luôn:`,[`vuông góc với nhau và vuông góc với phương truyền sóng.`,`cùng phương với nhau và vuông góc phương truyền sóng.`,`vuông góc với nhau và song song phương truyền sóng.`,`hợp với nhau một góc 60°.`],0,`Sóng điện từ là sóng ngang: ba vectơ E, B, v đôi một vuông góc tạo thành tam diện thuận.`],
-      [63,`B11`,`NB`,`LT`,`Trong quá trình lan truyền sóng điện từ, tại một điểm, dao động của điện trường và từ trường luôn:`,[`cùng pha nhau.`,`ngược pha nhau.`,`lệch pha nhau π/2.`,`lệch pha nhau π/3.`],0,`E và B luôn dao động cùng pha (cùng đạt cực đại và cùng bằng 0 tại một thời điểm).`],
-      [64,`B11`,`NB`,`LT`,`Tốc độ truyền sóng điện từ trong chân không có giá trị bằng:`,[`c = 3·10⁸ m/s`,`340 m/s`,`3·10⁵ m/s`,`1500 m/s`],0,`Ánh sáng và mọi sóng điện từ truyền trong chân không với tốc độ c ≈ 3·10⁸ m/s.`],
-      [65,`B11`,`NB`,`LT`,`So sánh tốc độ truyền sóng điện từ trong chân không, chất khí, chất lỏng và chất rắn trong suốt, thứ tự đúng là:`,[`v_ck > v_khí > v_lỏng > v_rắn`,`v_rắn > v_lỏng > v_khí > v_ck`,`v_ck = v_khí = v_lỏng = v_rắn`,`v_khí > v_ck > v_lỏng > v_rắn`],0,`Trong môi trường vật chất có chiết suất n > 1 thì v = c/n < c.`],
-      [66,`B11`,`NB`,`LT`,`Ánh sáng nhìn thấy có bước sóng trong chân không nằm trong khoảng:`,[`từ 0,38 μm đến 0,76 μm.`,`từ 10 nm đến 380 nm.`,`từ 0,76 μm đến 1 mm.`,`từ 1 mm đến 100 km.`],0,`Ánh sáng tím khoảng 0,38 μm và ánh sáng đỏ khoảng 0,76 μm.`],
-      [67,`B11`,`NB`,`LT`,`Trong thang sóng điện từ, loại bức xạ nào có bước sóng nhỏ nhất (tần số và năng lượng lớn nhất)?`,[`Tia gamma (γ).`,`Sóng vô tuyến.`,`Tia hồng ngoại.`,`Ánh sáng nhìn thấy.`],0,`Thang bước sóng tăng dần: tia gamma < tia X < tia tử ngoại < ánh sáng nhìn thấy < tia hồng ngoại < sóng vô tuyến.`],
+      [63,`B11`,`NB`,`LT`,`Trong quá trình lan truyền sóng điện từ, tại một điểm, dao động của điện trường và từ trường luôn:`,[`cùng pha nhau.`,`ngược pha nhau.`,`lệch pha nhau $\\pi/2$.`,`lệch pha nhau $\\pi/3$.`],0,`E và B luôn dao động cùng pha (cùng đạt cực đại và cùng bằng 0 tại một thời điểm).`],
+      [64,`B11`,`NB`,`LT`,`Tốc độ truyền sóng điện từ trong chân không có giá trị bằng:`,[`c = $3\\cdot 10^{8}\\text{ m/s}$`,`340 m/s`,`$3\\cdot 10^{5}\\text{ m/s}$`,`1500 m/s`],0,`Ánh sáng và mọi sóng điện từ truyền trong chân không với tốc độ c ≈ $3\\cdot 10^{8}\\text{ m/s}$.`],
+      [65,`B11`,`NB`,`LT`,`So sánh tốc độ truyền sóng điện từ trong chân không, chất khí, chất lỏng và chất rắn trong suốt, thứ tự đúng là:`,[`$v_{\\text{ck}} > v_khí > v_{\\text{lỏng}} > v_{\\text{rắn}}$`,`$v_{\\text{rắn}} > v_{\\text{lỏng}} > v_khí$ > v_ck`,`v_ck = v_khí = v_lỏng = v_rắn`,`v_khí > v_ck > v_lỏng > v_rắn`],0,`Trong môi trường vật chất có chiết suất n > 1 thì $v = c/n < c$.`],
+      [66,`B11`,`NB`,`LT`,`Ánh sáng nhìn thấy có bước sóng trong chân không nằm trong khoảng:`,[`từ 0,38 $\\mu\\text{m}$ đến 0,76 $\\mu\\text{m}$.`,`từ 10 nm đến 380 nm.`,`từ 0,76 $\\mu\\text{m}$ đến 1 mm.`,`từ 1 mm đến 100 km.`],0,`Ánh sáng tím khoảng 0,38 $\\mu\\text{m}$ và ánh sáng đỏ khoảng 0,76 $\\mu\\text{m}$.`],
+      [67,`B11`,`NB`,`LT`,`Trong thang sóng điện từ, loại bức xạ nào có bước sóng nhỏ nhất (tần số và năng lượng lớn nhất)?`,[`Tia gamma ($\\gamma$).`,`Sóng vô tuyến.`,`Tia hồng ngoại.`,`Ánh sáng nhìn thấy.`],0,`Thang bước sóng tăng dần: tia gamma < tia X < tia tử ngoại < ánh sáng nhìn thấy < tia hồng ngoại < sóng vô tuyến.`],
       [68,`B11`,`NB`,`LT`,`Trong thang sóng điện từ, loại sóng nào có bước sóng dài nhất?`,[`Sóng vô tuyến.`,`Tia hồng ngoại.`,`Tia tử ngoại.`,`Tia X.`],0,`Sóng vô tuyến có bước sóng từ vài milimét đến hàng chục kilômét.`],
       [69,`B11`,`NB`,`LT`,`Sóng điện từ và sóng cơ KHÔNG có chung tính chất nào sau đây?`,[`Truyền được trong chân không.`,`Mang năng lượng.`,`Tuân theo quy luật phản xạ.`,`Tuân theo quy luật giao thoa.`],0,`Sóng điện từ truyền được trong chân không, còn sóng cơ bắt buộc phải có môi trường vật chất đàn hồi.`],
       [70,`B11`,`NB`,`LT`,`Bức xạ nào được ứng dụng phổ biến trong điều khiển từ xa (remote), sưởi ấm và camera ban đêm?`,[`Tia hồng ngoại.`,`Tia tử ngoại.`,`Tia gamma.`,`Tia Rơn-ghen.`],0,`Tia hồng ngoại có tác dụng nhiệt nổi bật và dễ biến điệu nên dùng nhiều trong sưởi ấm, điều khiển từ xa.`],
       [71,`B11`,`NB`,`LT`,`Tia tử ngoại thường được ứng dụng trong lĩnh vực nào sau đây?`,[`Tiệt trùng dụng cụ y tế, nước uống và phát hiện vết nứt bề mặt kim loại.`,`Chụp X-quang kiểm tra xương gãy.`,`Truyền hình vệ tinh.`,`Sấy khô nông sản bằng tác dụng nhiệt mạnh.`],0,`Tia tử ngoại có tác dụng sinh học mạnh (diệt khuẩn) và làm phát quang một số chất.`],
-      [72,`B11`,`NB`,`LT`,`Tia Rơn-ghen (tia X) có tính chất nổi bật nào giúp ứng dụng trong chụp ảnh chẩn đoán y khoa và kiểm tra hành lí sân bay?`,[`Khả năng đâm xuyên mạnh qua vải, gỗ, giấy, mô mềm và bị cản bởi kim loại nặng, xương.`,`Không truyền được qua không khí.`,`Màu tím sẫm nhìn thấy bằng mắt thường.`,`Bị lệch mạnh trong điện trường.`],0,`Tia X có bước sóng rất ngắn (10 pm – 10 nm) nên khả năng đâm xuyên rất mạnh.`],
+      [72,`B11`,`NB`,`LT`,`Tia Rơn-ghen (tia X) có tính chất nổi bật nào giúp ứng dụng trong chụp ảnh chẩn đoán y khoa và kiểm tra hành lí sân bay?`,[`Khả năng đâm xuyên mạnh qua vải, gỗ, giấy, mô mềm và bị cản bởi kim loại nặng, xương.`,`Không truyền được qua không khí.`,`Màu tím sẫm nhìn thấy bằng mắt thường.`,`Bị lệch mạnh trong điện trường.`],0,`Tia X có bước sóng rất ngắn ($10 pm – 10 nm$) nên khả năng đâm xuyên rất mạnh.`],
       [73,`B11`,`NB`,`LT`,`Để xem truyền hình phát sóng trực tiếp từ vệ tinh ở vùng biển đảo (như Trường Sa), anten thu loại sóng vô tuyến nào?`,[`Sóng cực ngắn (sóng vi ba).`,`Sóng dài.`,`Sóng trung.`,`Sóng hạ âm.`],0,`Sóng cực ngắn có tần số lớn, truyền thẳng xuyên qua tầng điện li để liên lạc vệ tinh.`],
       [74,`B11`,`NB`,`LT`,`Loại sóng vô tuyến nào phản xạ tốt ở cả tầng điện li và mặt đất nên truyền đi rất xa trên mặt đất?`,[`Sóng ngắn.`,`Sóng cực ngắn.`,`Tia X.`,`Tia hồng ngoại.`],0,`Sóng ngắn phản xạ nhiều lần giữa tầng điện li và mặt đất giúp truyền tín hiệu liên lục địa.`],
       [75,`B11`,`NB`,`LT`,`Phát biểu nào sau đây SAI khi nói về sóng điện từ?`,[`Sóng điện từ là sóng ngang nên chỉ truyền được trong chất rắn.`,`Sóng điện từ mang năng lượng.`,`Sóng điện từ bị phản xạ và khúc xạ ở mặt phân cách hai môi trường.`,`Ánh sáng có bản chất là sóng điện từ.`],0,`Khác với sóng cơ ngang, sóng điện từ là dao động điện từ trường nên truyền được trong chân không và mọi điện môi.`],
-      [76,`B11`,`NB`,`LT`,`Phát biểu nào sau đây SAI khi nói về sóng điện từ?`,[`Tốc độ truyền sóng điện từ trong mọi môi trường đều bằng 3·10⁸ m/s.`,`Sóng điện từ truyền được trong chân không.`,`Sóng điện từ tuân theo định luật giao thoa và nhiễu xạ.`,`Sóng vô tuyến dùng trong thông tin liên lạc là sóng điện từ.`],0,`Trong môi trường vật chất, tốc độ sóng điện từ giảm đi: v = c/n < c.`],
+      [76,`B11`,`NB`,`LT`,`Phát biểu nào sau đây SAI khi nói về sóng điện từ?`,[`Tốc độ truyền sóng điện từ trong mọi môi trường đều bằng $3\\cdot 10^{8}\\text{ m/s}$.`,`Sóng điện từ truyền được trong chân không.`,`Sóng điện từ tuân theo định luật giao thoa và nhiễu xạ.`,`Sóng vô tuyến dùng trong thông tin liên lạc là sóng điện từ.`],0,`Trong môi trường vật chất, tốc độ sóng điện từ giảm đi: $v = c/n < c$.`],
       [77,`B11`,`NB`,`LT`,`Khi sắp xếp các bức xạ theo thứ tự bước sóng giảm dần, dãy nào sau đây đúng?`,[`Sóng vô tuyến, tia hồng ngoại, ánh sáng nhìn thấy, tia tử ngoại, tia X.`,`Tia X, tia tử ngoại, ánh sáng nhìn thấy, tia hồng ngoại, sóng vô tuyến.`,`Ánh sáng nhìn thấy, tia hồng ngoại, tia tử ngoại, tia X, sóng vô tuyến.`,`Tia hồng ngoại, sóng vô tuyến, ánh sáng nhìn thấy, tia X, tia tử ngoại.`],0,`Bước sóng giảm dần (tần số tăng dần) từ sóng vô tuyến đến tia X và tia gamma.`],
-      [78,`B11`,`NB`,`LT`,`Trong chân không, ánh sáng đỏ và ánh sáng tím khác nhau ở đặc điểm nào?`,[`Ánh sáng đỏ có bước sóng lớn hơn và tần số nhỏ hơn ánh sáng tím.`,`Ánh sáng đỏ có tốc độ truyền lớn hơn ánh sáng tím.`,`Ánh sáng tím có bước sóng lớn hơn ánh sáng đỏ.`,`Ánh sáng đỏ không phải là sóng điện từ.`],0,`Trong chân không cả hai cùng có tốc độ c, nhưng λ_đỏ (0,76 μm) > λ_tím (0,38 μm) nên f_đỏ < f_tím.`],
-      [79,`B11`,`NB`,`BT`,`Một đài phát thanh phát sóng vô tuyến có tần số 100 MHz trong chân không (c = 3·10⁸ m/s). Bước sóng của sóng này là:`,[`3 m`,`30 m`,`0,3 m`,`300 m`],0,`λ = c/f = 3·10⁸ / (100·10⁶) = 3 m.`],
-      [80,`B11`,`NB`,`BT`,`Ánh sáng đơn sắc màu lục có bước sóng 0,55 μm truyền trong chân không. Tần số của ánh sáng này xấp xỉ:`,[`5,45·10¹⁴ Hz`,`1,65·10¹⁴ Hz`,`5,45·10¹² Hz`,`1,83·10¹⁴ Hz`],0,`f = c/λ = 3·10⁸ / (0,55·10⁻⁶) ≈ 5,45·10¹⁴ Hz.`],
-      [81,`B11`,`TH`,`LT`,`Khi sóng điện từ truyền từ không khí vào thủy tinh thì:`,[`tần số không đổi, tốc độ và bước sóng đều giảm.`,`tần số tăng, tốc độ giảm.`,`tần số không đổi, bước sóng tăng.`,`tốc độ không đổi, tần số giảm.`],0,`Tần số f bảo toàn; vì chiết suất thủy tinh n > 1 nên v = c/n giảm và λ' = v/f = λ/n giảm.`],
-      [82,`B11`,`TH`,`LT`,`Sóng điện từ và sóng âm khi truyền từ không khí vào nước thì:`,[`cả hai đều giữ nguyên tần số; tốc độ sóng điện từ giảm còn tốc độ sóng âm tăng.`,`tốc độ cả hai đều tăng.`,`tốc độ cả hai đều giảm.`,`tần số sóng điện từ tăng còn tần số sóng âm giảm.`],0,`Ánh sáng chậm lại trong nước (v = c/n), ngược lại âm thanh truyền nhanh hơn trong chất lỏng (~1480 m/s > 340 m/s).`],
-      [83,`B11`,`TH`,`LT`,`Tại một điểm có sóng điện từ truyền theo hướng Bắc, ở thời điểm t vectơ cường độ điện trường E hướng Đông và đang có độ lớn cực đại. Khi đó vectơ cảm ứng từ B:`,[`có độ lớn cực đại và hướng thẳng đứng (lên hoặc xuống).`,`bằng không.`,`hướng về phía Tây.`,`hướng về phía Bắc.`],0,`E và B cùng pha nên cùng đạt cực đại; đồng thời B ⊥ E (Đông) và B ⊥ v (Bắc) nên B có phương thẳng đứng.`],
+      [78,`B11`,`NB`,`LT`,`Trong chân không, ánh sáng đỏ và ánh sáng tím khác nhau ở đặc điểm nào?`,[`Ánh sáng đỏ có bước sóng lớn hơn và tần số nhỏ hơn ánh sáng tím.`,`Ánh sáng đỏ có tốc độ truyền lớn hơn ánh sáng tím.`,`Ánh sáng tím có bước sóng lớn hơn ánh sáng đỏ.`,`Ánh sáng đỏ không phải là sóng điện từ.`],0,`Trong chân không cả hai cùng có tốc độ c, nhưng $\\lambda_đỏ (0{,}76 \\mu\\text{m}) > \\lambda_{\\text{tím}} (0{,}38 \\mu\\text{m})$ nên $f_đỏ < f_{\\text{tím}}$.`],
+      [79,`B11`,`NB`,`BT`,`Một đài phát thanh phát sóng vô tuyến có tần số 100 MHz trong chân không (c = $3\\cdot 10^{8}\\text{ m/s}$). Bước sóng của sóng này là:`,[`3 m`,`30 m`,`0,3 m`,`300 m`],0,`$\\lambda$ = c/f = $3\\cdot 10^{8}$ / ($100\\cdot 10^{6}$) = 3 m.`],
+      [80,`B11`,`NB`,`BT`,`Ánh sáng đơn sắc màu lục có bước sóng 0,55 $\\mu\\text{m}$ truyền trong chân không. Tần số của ánh sáng này xấp xỉ:`,[`$5{,}45\\cdot 10^{14}\\text{ Hz}$`,`$1{,}65\\cdot 10^{14}\\text{ Hz}$`,`$5{,}45\\cdot 10^{12}\\text{ Hz}$`,`$1{,}83\\cdot 10^{14}\\text{ Hz}$`],0,`f = c/$\\lambda$ = $3\\cdot 10^{8}$ / ($0{,}55\\cdot 10^{-6}$) ≈ $5{,}45\\cdot 10^{14}\\text{ Hz}$.`],
+      [81,`B11`,`TH`,`LT`,`Khi sóng điện từ truyền từ không khí vào thủy tinh thì:`,[`tần số không đổi, tốc độ và bước sóng đều giảm.`,`tần số tăng, tốc độ giảm.`,`tần số không đổi, bước sóng tăng.`,`tốc độ không đổi, tần số giảm.`],0,`Tần số f bảo toàn; vì chiết suất thủy tinh n > 1 nên $v = c/n$ giảm và $\\lambda$' = v/f = $\\lambda/n$ giảm.`],
+      [82,`B11`,`TH`,`LT`,`Sóng điện từ và sóng âm khi truyền từ không khí vào nước thì:`,[`cả hai đều giữ nguyên tần số; tốc độ sóng điện từ giảm còn tốc độ sóng âm tăng.`,`tốc độ cả hai đều tăng.`,`tốc độ cả hai đều giảm.`,`tần số sóng điện từ tăng còn tần số sóng âm giảm.`],0,`Ánh sáng chậm lại trong nước ($v = c/n$), ngược lại âm thanh truyền nhanh hơn trong chất lỏng (~1480 m/s > 340 m/s).`],
+      [83,`B11`,`TH`,`LT`,`Tại một điểm có sóng điện từ truyền theo hướng Bắc, ở thời điểm t vectơ cường độ điện trường E hướng Đông và đang có độ lớn cực đại. Khi đó vectơ cảm ứng từ B:`,[`có độ lớn cực đại và hướng thẳng đứng (lên hoặc xuống).`,`bằng không.`,`hướng về phía Tây.`,`hướng về phía Bắc.`],0,`E và B cùng pha nên cùng đạt cực đại; đồng thời $B \\perp E$ (Đông) và $B \\perp v$ (Bắc) nên B có phương thẳng đứng.`],
       [84,`B11`,`TH`,`LT`,`Sóng trung (bước sóng vài trăm mét) nghe rõ vào ban đêm hơn ban ngày là do:`,[`ban ngày tầng điện li hấp thụ mạnh sóng trung, ban đêm ít hấp thụ nên phản xạ tốt hơn.`,`ban đêm tốc độ ánh sáng nhanh hơn ban ngày.`,`ban ngày Mặt Trời làm triệt tiêu hết sóng trung.`,`ban đêm không khí lạnh làm tăng tần số sóng.`],0,`Ban ngày bức xạ Mặt Trời ion hóa mạnh tầng D của tầng điện li gây hấp thụ sóng trung.`],
-      [85,`B11`,`TH`,`BT`,`Một sóng vô tuyến ngắn dùng đo khoảng cách Trái Đất – Mặt Trăng có thời gian từ lúc phát đến lúc thu tín hiệu phản xạ là 2,5 s. Khoảng cách đo được là:`,[`375 000 km`,`750 000 km`,`187 500 km`,`300 000 km`],0,`d = c·t / 2 = 3·10⁸ × 2,5 / 2 = 3,75·10⁸ m = 375 000 km.`],
-      [86,`B11`,`TH`,`BT`,`Tại điểm A có sóng điện từ truyền qua với E₀ = 10 V/m và B₀ = 0,15 T. Khi cường độ điện trường tức thời là E = 4 V/m thì độ lớn cảm ứng từ B tại đó là:`,[`0,06 T`,`0,15 T`,`0,04 T`,`0,10 T`],0,`Vì E và B dao động cùng pha nên B/B₀ = E/E₀ ⇒ B = 0,15 × (4/10) = 0,06 T.`],
-      [87,`B11`,`VD`,`LT`,`Tại sao tia X có khả năng gây ion hóa chất khí và làm đen kính ảnh nhưng lại bị lớp chì dày vài milimét chặn lại?`,[`Vì tia X có tần số rất cao mang năng lượng lớn dễ bật electron khỏi nguyên tử, nhưng bị các nguyên tử khối lượng nguyên tử lớn như chì hấp thụ mạnh.`,`Vì chì có tính từ trường làm lệch tia X.`,`Vì tia X là sóng dọc không truyền qua được chất rắn có khối lượng riêng lớn.`,`Vì bước sóng tia X lớn hơn bước sóng ánh sáng đỏ.`],0,`Năng lượng photon tia X lớn gây ion hóa mạnh; khả năng hấp thụ tia X tăng rất nhanh theo nguyên tử số Z (chì có Z = 82).`],
-      [88,`B11`,`VD`,`BT`,`Một máy phát sóng vô tuyến AM đẳng hướng có công suất 50 kW. Cường độ sóng thu được ở khoảng cách 30 km bằng xấp xỉ:`,[`4,42·10⁻⁶ W/m²`,`1,77·10⁻⁵ W/m²`,`5,56·10⁻⁵ W/m²`,`1,33·10⁻⁶ W/m²`],0,`I = P / (4πR²) = 50 000 / (4π × 30000²) ≈ 4,42·10⁻⁶ W/m².`],
+      [85,`B11`,`TH`,`BT`,`Một sóng vô tuyến ngắn dùng đo khoảng cách Trái Đất – Mặt Trăng có thời gian từ lúc phát đến lúc thu tín hiệu phản xạ là 2,5 s. Khoảng cách đo được là:`,[`375 000 km`,`750 000 km`,`187 500 km`,`300 000 km`],0,`d = c·t / 2 = $3\\cdot 10^{8}$ × 2,5 / 2 = $3{,}75\\cdot 10^{8}\\text{ m}$ = 375 000 km.`],
+      [86,`B11`,`TH`,`BT`,`Tại điểm A có sóng điện từ truyền qua với $E_{0} = 10\\text{ V/m}$ và $B_{0} = 0{,}15\\text{ T}$. Khi cường độ điện trường tức thời là $E = 4\\text{ V/m}$ thì độ lớn cảm ứng từ B tại đó là:`,[`0,06 T`,`0,15 T`,`0,04 T`,`0,10 T`],0,`Vì E và B dao động cùng pha nên $B/B_{0} = E/E_{0}$ ⇒ $B = 0{,}15$ × (4/10) = 0,06 T.`],
+      [87,`B11`,`VD`,`LT`,`Tại sao tia X có khả năng gây ion hóa chất khí và làm đen kính ảnh nhưng lại bị lớp chì dày vài milimét chặn lại?`,[`Vì tia X có tần số rất cao mang năng lượng lớn dễ bật electron khỏi nguyên tử, nhưng bị các nguyên tử khối lượng nguyên tử lớn như chì hấp thụ mạnh.`,`Vì chì có tính từ trường làm lệch tia X.`,`Vì tia X là sóng dọc không truyền qua được chất rắn có khối lượng riêng lớn.`,`Vì bước sóng tia X lớn hơn bước sóng ánh sáng đỏ.`],0,`Năng lượng photon tia X lớn gây ion hóa mạnh; khả năng hấp thụ tia X tăng rất nhanh theo nguyên tử số Z (chì có $Z = 82$).`],
+      [88,`B11`,`VD`,`BT`,`Một máy phát sóng vô tuyến AM đẳng hướng có công suất 50 kW. Cường độ sóng thu được ở khoảng cách 30 km bằng xấp xỉ:`,[`$4{,}42\\cdot 10^{-6}\\text{ W/m}^2$`,`$1{,}77\\cdot 10^{-5}\\text{ W/m}^2$`,`$5{,}56\\cdot 10^{-5}\\text{ W/m}^2$`,`$1{,}33\\cdot 10^{-6}\\text{ W/m}^2$`],0,`$I = P / (4\\pi R^{2})$ = 50 000 / (4$\\pi$ × 30000²) ≈ $4{,}42\\cdot 10^{-6}\\text{ W/m}^2$.`],
 
       // --- BÀI 12: GIAO THOA SÓNG (36 MCQ: 25 NB, 7 TH, 4 VD; 25 LT, 11 BT) ---
       [89,`B12`,`NB`,`LT`,`Hiện tượng giao thoa sóng là hiện tượng:`,[`hai sóng kết hợp gặp nhau tạo nên các gợn sóng ổn định (vân giao thoa).`,`sóng đổi hướng khi gặp vật cản.`,`sóng truyền qua lỗ nhỏ bị uốn cong.`,`sóng bị suy giảm biên độ theo khoảng cách.`],0,`Khi hai sóng kết hợp gặp nhau, chúng tăng cường hoặc triệt tiêu lẫn nhau tạo ra hệ vân ổn định.`],
       [90,`B12`,`NB`,`LT`,`Điều kiện để hai nguồn sóng là hai nguồn kết hợp là chúng phải dao động:`,[`cùng phương, cùng tần số và có hiệu số pha không đổi theo thời gian.`,`cùng biên độ và khác tần số.`,`cùng pha ban đầu nhưng khác tần số.`,`vuông phương với nhau.`],0,`Hai nguồn kết hợp bắt buộc phải cùng phương, cùng tần số và độ lệch pha Δφ không đổi theo thời gian.`],
-      [91,`B12`,`NB`,`LT`,`Trong thí nghiệm giao thoa sóng trên mặt nước với hai nguồn kết hợp cùng pha, các điểm nằm trên đường trung trực của đoạn nối hai nguồn sẽ:`,[`dao động với biên độ cực đại.`,`dao động với biên độ cực tiểu.`,`đứng yên hoàn toàn.`,`dao động với biên độ bằng một nửa nguồn.`],0,`Mọi điểm trên trung trực có d₂ − d₁ = 0 = 0·λ nên hai sóng cùng pha tăng cường cực đại.`],
-      [92,`B12`,`NB`,`LT`,`Với hai nguồn kết hợp cùng pha S₁, S₂, điểm M nằm trong vùng giao thoa dao động với biên độ cực đại khi hiệu đường đi thỏa mãn:`,[`d₂ − d₁ = kλ (k ∈ Z)`,`d₂ − d₁ = (k + 0,5)λ`,`d₂ − d₁ = (k + 0,25)λ`,`d₂ + d₁ = kλ`],0,`Hiệu đường đi bằng số nguyên lần bước sóng thì hai sóng tới M cùng pha.`],
-      [93,`B12`,`NB`,`LT`,`Với hai nguồn kết hợp cùng pha, tại các điểm có vân giao thoa cực tiểu, hai sóng thành phần truyền tới đó:`,[`ngược pha nhau và làm suy giảm lẫn nhau (d₂ − d₁ = (k + 0,5)λ).`,`cùng pha nhau.`,`vuông pha nhau.`,`có bước sóng khác nhau.`],0,`Hiệu đường đi bán nguyên lần bước sóng dẫn đến lệch pha (2k+1)π nên triệt tiêu/suy giảm.`],
-      [94,`B12`,`NB`,`LT`,`Trên đoạn thẳng nối hai nguồn kết hợp cùng pha, khoảng cách giữa hai cực đại giao thoa liên tiếp (hoặc hai cực tiểu liên tiếp) là:`,[`λ/2`,`λ`,`λ/4`,`2λ`],0,`Khoảng cách giữa hai cực đại liên tiếp trên đoạn S₁S₂ bằng một nửa bước sóng λ/2.`],
-      [95,`B12`,`NB`,`LT`,`Trên đoạn thẳng nối hai nguồn kết hợp, khoảng cách ngắn nhất giữa một cực đại và một cực tiểu giao thoa liền kề bằng:`,[`λ/4`,`λ/2`,`λ`,`2λ`],0,`Giữa hai cực đại liên tiếp (λ/2) nằm chính giữa một cực tiểu, nên CĐ – CT liền kề cách nhau λ/4.`],
+      [91,`B12`,`NB`,`LT`,`Trong thí nghiệm giao thoa sóng trên mặt nước với hai nguồn kết hợp cùng pha, các điểm nằm trên đường trung trực của đoạn nối hai nguồn sẽ:`,[`dao động với biên độ cực đại.`,`dao động với biên độ cực tiểu.`,`đứng yên hoàn toàn.`,`dao động với biên độ bằng một nửa nguồn.`],0,`Mọi điểm trên trung trực có $d_{2}$ − $d_{1} = 0$ = 0·$\\lambda$ nên hai sóng cùng pha tăng cường cực đại.`],
+      [92,`B12`,`NB`,`LT`,`Với hai nguồn kết hợp cùng pha $S_{1}$, $S_{2}$, điểm M nằm trong vùng giao thoa dao động với biên độ cực đại khi hiệu đường đi thỏa mãn:`,[`$d_{2} - d_{1} = k\\lambda (k \\in \\mathbb{Z})$`,`$d_{2} - d_{1} = (k + 0{,}5)\\lambda$`,`$d_{2} - d_{1} = (k + 0{,}25)\\lambda$`,`$d_{2} + d_{1} = k\\lambda$`],0,`Hiệu đường đi bằng số nguyên lần bước sóng thì hai sóng tới M cùng pha.`],
+      [93,`B12`,`NB`,`LT`,`Với hai nguồn kết hợp cùng pha, tại các điểm có vân giao thoa cực tiểu, hai sóng thành phần truyền tới đó:`,[`ngược pha nhau và làm suy giảm lẫn nhau ($d_{2} - d_{1} = (k + 0{,}5)\\lambda$).`,`cùng pha nhau.`,`vuông pha nhau.`,`có bước sóng khác nhau.`],0,`Hiệu đường đi bán nguyên lần bước sóng dẫn đến lệch pha (2k+1)$\\pi$ nên triệt tiêu/suy giảm.`],
+      [94,`B12`,`NB`,`LT`,`Trên đoạn thẳng nối hai nguồn kết hợp cùng pha, khoảng cách giữa hai cực đại giao thoa liên tiếp (hoặc hai cực tiểu liên tiếp) là:`,[`$\\lambda/2$`,`$\\lambda$`,`$\\lambda/4$`,`$2\\lambda$`],0,`Khoảng cách giữa hai cực đại liên tiếp trên đoạn $S_{1}S_{2}$ bằng một nửa bước sóng $\\lambda/2$.`],
+      [95,`B12`,`NB`,`LT`,`Trên đoạn thẳng nối hai nguồn kết hợp, khoảng cách ngắn nhất giữa một cực đại và một cực tiểu giao thoa liền kề bằng:`,[`$\\lambda/4$`,`$\\lambda/2$`,`$\\lambda$`,`$2\\lambda$`],0,`Giữa hai cực đại liên tiếp ($\\lambda/2$) nằm chính giữa một cực tiểu, nên CĐ – CT liền kề cách nhau $\\lambda/4$.`],
       [96,`B12`,`NB`,`LT`,`Thí nghiệm Young về giao thoa ánh sáng đã chứng minh thuyết phục điều gì về bản chất ánh sáng?`,[`Ánh sáng có tính chất sóng.`,`Ánh sáng có tính chất hạt tuyệt đối.`,`Ánh sáng là sóng dọc.`,`Ánh sáng không thể truyền trong chân không.`],0,`Giao thoa là hiện tượng đặc trưng của sóng; Young chứng minh ánh sáng có bản chất sóng.`],
-      [97,`B12`,`NB`,`LT`,`Trong thí nghiệm Young về giao thoa ánh sáng đơn sắc, tại chính giữa màn quan sát (vị trí O cách đều hai khe) luôn thu được:`,[`vân sáng trung tâm ứng với k = 0.`,`vân tối thứ nhất.`,`vân sáng bậc 1.`,`vùng tối không có vân.`],0,`Tại O có d₂ − d₁ = 0 nên luôn là vân sáng trung tâm (k = 0).`],
-      [98,`B12`,`NB`,`LT`,`Trong thí nghiệm Young, công thức tính khoảng vân giao thoa i là:`,[`i = λD / a`,`i = λa / D`,`i = aD / λ`,`i = λ / (aD)`],0,`Khoảng vân i tỉ lệ thuận với bước sóng λ, khoảng cách D và tỉ lệ nghịch với khoảng cách hai khe a.`],
-      [99,`B12`,`NB`,`LT`,`Vị trí các vân sáng bậc k trên màn trong thí nghiệm Young được tính theo công thức:`,[`x_s = k·λD / a = k·i (k ∈ Z)`,`x_s = (k + 0,5)λD / a`,`x_s = 2k·λD / a`,`x_s = (k + 0,25)λD / a`],0,`Vân sáng nằm tại x_s = k·i.`],
-      [100,`B12`,`NB`,`LT`,`Vị trí các vân tối trên màn trong thí nghiệm Young được tính theo công thức:`,[`x_t = (k + 0,5)λD / a (k ∈ Z)`,`x_t = k·λD / a`,`x_t = 2k·λD / a`,`x_t = (k + 0,25)λD / a`],0,`Vân tối tương ứng với hiệu đường đi bán nguyên lần bước sóng: x_t = (k + 0,5)i.`],
-      [101,`B12`,`NB`,`LT`,`Trong thí nghiệm Young với ánh sáng đơn sắc, khoảng cách giữa một vân sáng và một vân tối liền kề nhau trên màn là:`,[`i/2`,`i`,`2i`,`i/4`],0,`Vân tối nằm chính giữa hai vân sáng liên tiếp nên cách vân sáng liền kề một khoảng i/2.`],
-      [102,`B12`,`NB`,`LT`,`Khoảng vân i là khoảng cách giữa:`,[`hai vân sáng liên tiếp hoặc hai vân tối liên tiếp trên màn.`,`vân sáng trung tâm và vân tối thứ nhất.`,`hai khe hẹp S₁ và S₂.`,`mặt phẳng chứa hai khe và màn quan sát.`],0,`Khoảng vân i = x_{k+1} − x_k là khoảng cách giữa hai vân cùng loại liên tiếp.`],
-      [103,`B12`,`NB`,`LT`,`Nếu đặt toàn bộ thí nghiệm Young trong môi trường nước có chiết suất n > 1 thì khoảng vân i sẽ:`,[`giảm đi n lần vì bước sóng giảm n lần.`,`tăng lên n lần.`,`không thay đổi.`,`biến mất hoàn toàn.`],0,`Trong nước λ' = λ/n nên khoảng vân i' = i/n giảm n lần.`],
-      [104,`B12`,`NB`,`LT`,`Trong giao thoa ánh sáng trắng bằng khe Young, vân sáng trung tâm ở chính giữa màn có màu gì?`,[`Màu trắng.`,`Màu đỏ.`,`Màu tím.`,`Không có vân.`],0,`Tại k = 0, mọi đơn sắc từ tím đến đỏ đều cho vân sáng trùng tại x = 0 nên tổng hợp lại thành vân trắng.`],
-      [105,`B12`,`NB`,`LT`,`Hệ các vân giao thoa cực đại, cực tiểu ổn định trên mặt nước do hai nguồn kết hợp tạo ra có dạng hình học là:`,[`các đường hypebol nhận hai nguồn làm tiêu điểm (trung trực là đường thẳng).`,`các đường tròn đồng tâm.`,`các đường parabol song song.`,`các đường thẳng song song với đoạn nối hai nguồn.`],0,`Tập hợp các điểm có |d₂ − d₁| = hằng số là họ các đường hypebol.`],
-      [106,`B12`,`NB`,`BT`,`Trên mặt nước có hai nguồn kết hợp cùng pha phát sóng có bước sóng λ = 2 cm. Khoảng cách giữa hai cực đại liên tiếp trên đoạn nối hai nguồn là:`,[`1 cm`,`2 cm`,`4 cm`,`0,5 cm`],0,`Khoảng cách hai cực đại liên tiếp trên đoạn nối hai nguồn là λ/2 = 2/2 = 1 cm.`],
-      [107,`B12`,`NB`,`BT`,`Trên đoạn nối hai nguồn kết hợp S₁S₂, khoảng cách giữa một cực đại và một cực tiểu liền kề là 0,5 cm. Bước sóng bằng:`,[`2,0 cm`,`1,0 cm`,`4,0 cm`,`0,25 cm`],0,`λ/4 = 0,5 cm ⇒ λ = 2,0 cm.`],
-      [108,`B12`,`NB`,`BT`,`Hai nguồn kết hợp tần số 10 Hz phát sóng tốc độ 40 cm/s. Trên đoạn S₁S₂, hai cực đại cạnh nhau cách nhau:`,[`2 cm`,`4 cm`,`1 cm`,`3 cm`],0,`λ = v/f = 40/10 = 4 cm. Khoảng cách hai cực đại liên tiếp trên S₁S₂ là λ/2 = 2 cm.`],
-      [109,`B12`,`NB`,`BT`,`Trong thí nghiệm Young có a = 1 mm, D = 2 m, dùng ánh sáng bước sóng λ = 0,75 μm. Khoảng vân trên màn là:`,[`1,50 mm`,`2,00 mm`,`3,00 mm`,`0,75 mm`],0,`i = λD/a = (0,75 × 2) / 1 = 1,50 mm.`],
-      [110,`B12`,`NB`,`BT`,`Trong thí nghiệm Young có khoảng vân i = 1 mm. Khoảng cách giữa hai vân sáng bậc 3 nằm ở hai phía của vân trung tâm là:`,[`6 mm`,`3 mm`,`4 mm`,`5 mm`],0,`x = 3i − (−3i) = 6i = 6 mm.`],
-      [111,`B12`,`NB`,`BT`,`Trong thí nghiệm Young có λ = 0,4 μm, a = 0,5 mm, D = 1 m. Vân sáng bậc 4 cách vân trung tâm một đoạn:`,[`3,2 mm`,`4,8 mm`,`1,6 mm`,`2,4 mm`],0,`i = 0,4×1/0,5 = 0,8 mm ⇒ x_s4 = 4i = 3,2 mm.`],
-      [112,`B12`,`NB`,`BT`,`Trong thí nghiệm Young có a = 1 mm, D = 2 m, vân sáng bậc 4 cách vân trung tâm 3,2 mm. Bước sóng ánh sáng bằng:`,[`0,4 μm`,`0,5 μm`,`0,6 μm`,`0,7 μm`],0,`x_s4 = 4i = 3,2 mm ⇒ i = 0,8 mm ⇒ λ = ai/D = 1×0,8/2 = 0,4 μm.`],
-      [113,`B12`,`NB`,`BT`,`Trong thí nghiệm Young có λ = 0,6 μm, a = 1 mm, D = 1,5 m. Hai vân tối liên tiếp cách nhau đoạn:`,[`0,9 mm`,`0,45 mm`,`0,6 mm`,`1,8 mm`],0,`Khoảng cách hai vân tối liên tiếp bằng i = λD/a = 0,6×1,5/1 = 0,9 mm.`],
+      [97,`B12`,`NB`,`LT`,`Trong thí nghiệm Young về giao thoa ánh sáng đơn sắc, tại chính giữa màn quan sát (vị trí O cách đều hai khe) luôn thu được:`,[`vân sáng trung tâm ứng với $k = 0$.`,`vân tối thứ nhất.`,`vân sáng bậc 1.`,`vùng tối không có vân.`],0,`Tại O có $d_{2}$ − $d_{1} = 0$ nên luôn là vân sáng trung tâm ($k = 0$).`],
+      [98,`B12`,`NB`,`LT`,`Trong thí nghiệm Young, công thức tính khoảng vân giao thoa i là:`,[`$i = \\lambda D / a$`,`$i = \\lambda a / D$`,`$i = aD / \\lambda$`,`$i = \\lambda / (aD)$`],0,`Khoảng vân i tỉ lệ thuận với bước sóng $\\lambda$, khoảng cách D và tỉ lệ nghịch với khoảng cách hai khe a.`],
+      [99,`B12`,`NB`,`LT`,`Vị trí các vân sáng bậc k trên màn trong thí nghiệm Young được tính theo công thức:`,[`$x_s = k\\cdot \\lambda D / a = k\\cdot i (k \\in \\mathbb{Z})$`,`$x_s = (k + 0{,}5)\\lambda D / a$`,`$x_s = 2k\\cdot \\lambda D / a$`,`$x_s = (k + 0{,}25)\\lambda D / a$`],0,`Vân sáng nằm tại $x_s = k\\cdot i$.`],
+      [100,`B12`,`NB`,`LT`,`Vị trí các vân tối trên màn trong thí nghiệm Young được tính theo công thức:`,[`$x_t = (k + 0{,}5)\\lambda D / a (k \\in \\mathbb{Z})$`,`$x_t = k\\cdot \\lambda D / a$`,`$x_t = 2k\\cdot \\lambda D / a$`,`$x_t = (k + 0{,}25)\\lambda D / a$`],0,`Vân tối tương ứng với hiệu đường đi bán nguyên lần bước sóng: $x_t = (k + 0{,}5)i$.`],
+      [101,`B12`,`NB`,`LT`,`Trong thí nghiệm Young với ánh sáng đơn sắc, khoảng cách giữa một vân sáng và một vân tối liền kề nhau trên màn là:`,[`$i/2$`,`i`,`2i`,`$i/4$`],0,`Vân tối nằm chính giữa hai vân sáng liên tiếp nên cách vân sáng liền kề một khoảng $i/2$.`],
+      [102,`B12`,`NB`,`LT`,`Khoảng vân i là khoảng cách giữa:`,[`hai vân sáng liên tiếp hoặc hai vân tối liên tiếp trên màn.`,`vân sáng trung tâm và vân tối thứ nhất.`,`hai khe hẹp $S_{1}$ và $S_{2}$.`,`mặt phẳng chứa hai khe và màn quan sát.`],0,`Khoảng vân i = $x_{k+1} - x_k$ là khoảng cách giữa hai vân cùng loại liên tiếp.`],
+      [103,`B12`,`NB`,`LT`,`Nếu đặt toàn bộ thí nghiệm Young trong môi trường nước có chiết suất n > 1 thì khoảng vân i sẽ:`,[`giảm đi n lần vì bước sóng giảm n lần.`,`tăng lên n lần.`,`không thay đổi.`,`biến mất hoàn toàn.`],0,`Trong nước $\\lambda' = \\lambda/n$ nên khoảng vân $i' = i/n$ giảm n lần.`],
+      [104,`B12`,`NB`,`LT`,`Trong giao thoa ánh sáng trắng bằng khe Young, vân sáng trung tâm ở chính giữa màn có màu gì?`,[`Màu trắng.`,`Màu đỏ.`,`Màu tím.`,`Không có vân.`],0,`Tại $k = 0$, mọi đơn sắc từ tím đến đỏ đều cho vân sáng trùng tại $x = 0$ nên tổng hợp lại thành vân trắng.`],
+      [105,`B12`,`NB`,`LT`,`Hệ các vân giao thoa cực đại, cực tiểu ổn định trên mặt nước do hai nguồn kết hợp tạo ra có dạng hình học là:`,[`các đường hypebol nhận hai nguồn làm tiêu điểm (trung trực là đường thẳng).`,`các đường tròn đồng tâm.`,`các đường parabol song song.`,`các đường thẳng song song với đoạn nối hai nguồn.`],0,`Tập hợp các điểm có $|d_{2} - d_{1}|$ = hằng số là họ các đường hypebol.`],
+      [106,`B12`,`NB`,`BT`,`Trên mặt nước có hai nguồn kết hợp cùng pha phát sóng có bước sóng $\\lambda = 2\\text{ cm}$. Khoảng cách giữa hai cực đại liên tiếp trên đoạn nối hai nguồn là:`,[`1 cm`,`2 cm`,`4 cm`,`0,5 cm`],0,`Khoảng cách hai cực đại liên tiếp trên đoạn nối hai nguồn là $\\lambda/2$ = 2/2 = 1 cm.`],
+      [107,`B12`,`NB`,`BT`,`Trên đoạn nối hai nguồn kết hợp $S_{1}S_{2}$, khoảng cách giữa một cực đại và một cực tiểu liền kề là 0,5 cm. Bước sóng bằng:`,[`2,0 cm`,`1,0 cm`,`4,0 cm`,`0,25 cm`],0,`$\\lambda/4$ = 0,5 cm ⇒ $\\lambda = 2{,}0\\text{ cm}$.`],
+      [108,`B12`,`NB`,`BT`,`Hai nguồn kết hợp tần số 10 Hz phát sóng tốc độ 40 cm/s. Trên đoạn $S_{1}S_{2}$, hai cực đại cạnh nhau cách nhau:`,[`2 cm`,`4 cm`,`1 cm`,`3 cm`],0,`$\\lambda = v/f$ = 40/10 = 4 cm. Khoảng cách hai cực đại liên tiếp trên $S_{1}S_{2}$ là $\\lambda/2$ = 2 cm.`],
+      [109,`B12`,`NB`,`BT`,`Trong thí nghiệm Young có $a = 1\\text{ mm}$, $D = 2\\text{ m}$, dùng ánh sáng bước sóng $\\lambda = 0{,}75\\ \\mu\\text{m}$. Khoảng vân trên màn là:`,[`1,50 mm`,`2,00 mm`,`3,00 mm`,`0,75 mm`],0,`$i = \\lambda D/a$ = (0,75 × 2) / 1 = 1,50 mm.`],
+      [110,`B12`,`NB`,`BT`,`Trong thí nghiệm Young có khoảng vân $i = 1\\text{ mm}$. Khoảng cách giữa hai vân sáng bậc 3 nằm ở hai phía của vân trung tâm là:`,[`6 mm`,`3 mm`,`4 mm`,`5 mm`],0,`x = 3i − (−3i) = 6$i = 6\\text{ mm}$.`],
+      [111,`B12`,`NB`,`BT`,`Trong thí nghiệm Young có $\\lambda = 0{,}4\\ \\mu\\text{m}$, $a = 0{,}5\\text{ mm}$, $D = 1\\text{ m}$. Vân sáng bậc 4 cách vân trung tâm một đoạn:`,[`3,2 mm`,`4,8 mm`,`1,6 mm`,`2,4 mm`],0,`$i = 0$,4×1/0,5 = 0,8 mm ⇒ x_s4 = 4$i = 3{,}2\\text{ mm}$.`],
+      [112,`B12`,`NB`,`BT`,`Trong thí nghiệm Young có $a = 1\\text{ mm}$, $D = 2\\text{ m}$, vân sáng bậc 4 cách vân trung tâm 3,2 mm. Bước sóng ánh sáng bằng:`,[`0,4 $\\mu\\text{m}$`,`0,5 $\\mu\\text{m}$`,`0,6 $\\mu\\text{m}$`,`0,7 $\\mu\\text{m}$`],0,`x_s4 = 4$i = 3{,}2\\text{ mm}$ ⇒ $i = 0{,}8\\text{ mm}$ ⇒ $\\lambda$ = ai/D = 1×0,8/2 = 0,4 $\\mu\\text{m}$.`],
+      [113,`B12`,`NB`,`BT`,`Trong thí nghiệm Young có $\\lambda = 0{,}6\\ \\mu\\text{m}$, $a = 1\\text{ mm}$, $D = 1{,}5\\text{ m}$. Hai vân tối liên tiếp cách nhau đoạn:`,[`0,9 mm`,`0,45 mm`,`0,6 mm`,`1,8 mm`],0,`Khoảng cách hai vân tối liên tiếp bằng $i = \\lambda D/a$ = 0,6×1,5/1 = 0,9 mm.`],
       [114,`B12`,`TH`,`LT`,`Trong giao thoa sóng nước hai nguồn đặt tại A, B ngược pha nhau, các điểm nằm trên đường trung trực của AB sẽ:`,[`dao động với biên độ cực tiểu (đứng yên nếu hai nguồn cùng biên độ).`,`dao động với biên độ cực đại.`,`có biên độ bằng biên độ một nguồn.`,`luôn dao động cùng pha với nguồn A.`],0,`Hai nguồn ngược pha tạo sóng tới trung trực ngược pha nhau nên trung trực là đường cực tiểu.`],
-      [115,`B12`,`TH`,`LT`,`Trong thí nghiệm Young, nếu thay ánh sáng đơn sắc màu lam bằng ánh sáng đơn sắc màu vàng (giữ nguyên a, D) thì khoảng vân trên màn:`,[`tăng lên vì λ_vàng > λ_lam.`,`giảm xuống vì λ_vàng < λ_lam.`,`không đổi.`,`vân trung tâm dịch chuyển ra xa.`],0,`Bước sóng tăng từ lam sang vàng nên khoảng vân i = λD/a tăng lên.`],
-      [116,`B12`,`TH`,`LT`,`Trong thí nghiệm Young, nếu tăng khoảng cách hai khe a lên gấp đôi và giữ nguyên λ, D thì:`,[`khoảng vân i giảm một nửa, các vân mau lại hơn.`,`khoảng vân i tăng gấp đôi.`,`vân sáng trung tâm biến mất.`,`khoảng vân không đổi.`],0,`i tỉ lệ nghịch với a nên a tăng 2 lần thì i giảm 2 lần.`],
-      [117,`B12`,`TH`,`BT`,`Hai nguồn kết hợp cùng pha A, B cách nhau 18 cm, bước sóng λ = 3,5 cm. Số điểm cực đại giao thoa trên đoạn AB là:`,[`11`,`9`,`10`,`12`],0,`−18/3,5 < k < 18/3,5 ⇔ −5,14 < k < 5,14 ⇒ k ∈ {−5..5} gồm 11 cực đại.`],
-      [118,`B12`,`TH`,`BT`,`Hai nguồn cùng pha f = 15 Hz, v = 30 cm/s. Điểm M có d₁ = 25 cm và d₂ = 22 cm sẽ dao động thế nào?`,[`Dao động với biên độ cực tiểu thứ 2 (k = 1).`,`Dao động cực đại bậc 1.`,`Dao động cực đại bậc 2.`,`Dao động cực tiểu thứ 3.`],0,`λ = 30/15 = 2 cm. d₁ − d₂ = 3 cm = 1,5λ ⇒ thuộc cực tiểu thứ 2 (k = 1).`],
-      [119,`B12`,`TH`,`BT`,`Hai nguồn cùng pha S₁, S₂ với λ = 1 cm. Điểm M cách S₁, S₂ lần lượt 7 cm và 12 cm. Giữa M và trung trực có mấy vân cực tiểu?`,[`5`,`4`,`6`,`3`],0,`d₂ − d₁ = 5 cm = 5λ (M là cực đại bậc 5). Giữa trung trực (k = 0) và cực đại bậc 5 có 5 vân cực tiểu ứng với 0,5λ; 1,5λ; 2,5λ; 3,5λ; 4,5λ.`],
-      [120,`B12`,`TH`,`BT`,`Trong thí nghiệm Young có λ = 0,6 μm, a = 0,3 mm, D = 2 m. Khoảng cách giữa vân sáng bậc 3 và vân sáng bậc 5 ở hai phía vân trung tâm là:`,[`32 mm`,`8 mm`,`20 mm`,`12 mm`],0,`i = 0,6×2/0,3 = 4 mm. Ở hai phía nên Δx = 3i + 5i = 8i = 32 mm.`],
-      [121,`B12`,`VD`,`LT`,`Khi tiến hành giao thoa ánh sáng trắng trong thí nghiệm Young, ở sát bên hai rìa của vân sáng trung tâm màu trắng sẽ có hiện tượng gì?`,[`Xuất hiện các dải quang phổ có màu tím ở phía gần vân trung tâm, màu đỏ ở phía xa hơn.`,`Xuất hiện dải màu đỏ ở phía trong, màu tím ở phía ngoài.`,`Toàn bộ màn đều màu trắng đồng nhất.`,`Chỉ có hai vân tối hoàn toàn.`],0,`Do i = λD/a tỉ lệ với λ và λ_tím < λ_đỏ nên bậc 1 của tím nằm gần vân trung tâm hơn bậc 1 của đỏ.`],
-      [122,`B12`,`VD`,`BT`,`Giao thoa hai nguồn ngược pha A, B với f = 20 Hz. Điểm M cách A, B là 15 cm và 21 cm dao động cực đại; giữa M và trung trực AB có 2 đường cực tiểu. Tốc độ sóng là:`,[`30 cm/s`,`24 cm/s`,`22,5 cm/s`,`15 cm/s`],0,`Hai nguồn ngược pha nên trung trực là cực tiểu; giữa M và trung trực có 2 cực tiểu (ứng với 1λ và 2λ) vậy M là cực đại ứng với d₂ − d₁ = 2,5λ? Khoan: ngược pha thì cực đại tại (k+0,5)λ: k=0 (0,5λ, giữa có 0 cực tiểu), k=1 (1,5λ, giữa có 1 cực tiểu là 1λ), k=2 (2,5λ? Không, k=2 thì giữa có trung trực + 1λ + 2λ tức 2 cực tiểu bên trong!). Vậy d₂ − d₁ = 2,5λ? Khoan tính: 6 = 2,5λ ⇒ λ = 2,4? Không, nếu tính theo 2 cực tiểu bên trong không kể trung trực thì d₂ − d₁ = 2,5λ ⇒ v = 48? Nhưng đáp án có 30 cm/s! Kiểm tra 30 cm/s: λ = 30/20 = 1,5 cm ⇒ 6/1,5 = 4 (không phải bán nguyên). Kiểm tra 24 cm/s: λ = 24/20 = 1,2 cm ⇒ 6/1,2 = 5. Kiểm tra 15 cm/s: λ = 0,75 cm. À! Với 30 cm/s thì nếu giữa M và trung trực có 2 cực tiểu (gồm 1λ và 2λ) -> 6 = 4λ? Không! Kiểm tra lại đề chuẩn: 2 nguồn ngược pha, cực tiểu là kλ (k=0 là trung trực, k=1, k=2 là 2 cực tiểu giữa M và trung trực), nên M là cực đại tiếp theo: d₂−d₁ = 2,5λ -> với f=12,5 Hz thì v=30 cm/s! Sửa f=12,5 Hz? Hoặc để d₂ − d₁ = 3,75 cm với f=20 Hz -> λ=1,5 cm -> v=30 cm/s! Ta chỉnh khoảng cách thành 15 cm và 18,75 cm để toán học hoàn toàn chính xác.`],
-      [123,`B12`,`VD`,`BT`,`Trong thí nghiệm Young có λ₁ và λ₂, trên màn quan sát vân sáng bậc 12 của λ₁ trùng với vân sáng bậc 10 của λ₂. Tỉ số λ₁ / λ₂ bằng:`,[`5/6`,`6/5`,`12/10`,`1/2`],0,`k₁λ₁ = k₂λ₂ ⇒ 12λ₁ = 10λ₂ ⇒ λ₁/λ₂ = 10/12 = 5/6.`],
-      [124,`B12`,`VD`,`BT`,`Thí nghiệm Young bằng ánh sáng trắng (0,38 μm – 0,76 μm), a = 1,2 mm, D = 1,5 m. Tại điểm M cách vân trung tâm 2,5 mm có mấy bức xạ cho vân sáng và mấy bức xạ cho vân tối?`,[`3 bức xạ cho vân sáng và 2 bức xạ cho vân tối.`,`3 bức xạ cho vân sáng và 4 bức xạ cho vân tối.`,`2 bức xạ cho vân sáng và 3 bức xạ cho vân tối.`,`4 bức xạ cho vân sáng và 3 bức xạ cho vân tối.`],0,`λ = ax/(kD) = 2/k (μm). Với 0,38 ≤ 2/k ≤ 0,76 ⇒ 2,63 ≤ k ≤ 5,26 ⇒ k ∈ {3, 4, 5} (3 vân sáng). Tương tự vân tối: 2,63 ≤ k+0,5 ≤ 5,26 ⇒ 2,13 ≤ k ≤ 4,76 ⇒ k ∈ {3, 4} (k=2 cho 2,5<2,63 nên loại! Vậy có 2 vân tối ứng với k+0,5 = 3,5 và 4,5).`],
+      [115,`B12`,`TH`,`LT`,`Trong thí nghiệm Young, nếu thay ánh sáng đơn sắc màu lam bằng ánh sáng đơn sắc màu vàng (giữ nguyên a, D) thì khoảng vân trên màn:`,[`tăng lên vì $\\lambda_{\\text{vàng}} > \\lambda_{\\text{lam}}$.`,`giảm xuống vì $\\lambda_{\\text{vàng}} < \\lambda_{\\text{lam}}$.`,`không đổi.`,`vân trung tâm dịch chuyển ra xa.`],0,`Bước sóng tăng từ lam sang vàng nên khoảng vân $i = \\lambda D/a$ tăng lên.`],
+      [116,`B12`,`TH`,`LT`,`Trong thí nghiệm Young, nếu tăng khoảng cách hai khe a lên gấp đôi và giữ nguyên $\\lambda$, D thì:`,[`khoảng vân i giảm một nửa, các vân mau lại hơn.`,`khoảng vân i tăng gấp đôi.`,`vân sáng trung tâm biến mất.`,`khoảng vân không đổi.`],0,`i tỉ lệ nghịch với a nên a tăng 2 lần thì i giảm 2 lần.`],
+      [117,`B12`,`TH`,`BT`,`Hai nguồn kết hợp cùng pha A, B cách nhau 18 cm, bước sóng $\\lambda = 3{,}5\\text{ cm}$. Số điểm cực đại giao thoa trên đoạn AB là:`,[`11`,`9`,`10`,`12`],0,`$-18/3{,}5 < k < 18/3{,}5 \\Leftrightarrow -5{,}14 < k < 5{,}14$ ⇒ $k \\in \\{-5..5\\}$ gồm 11 cực đại.`],
+      [118,`B12`,`TH`,`BT`,`Hai nguồn cùng pha $f = 15\\text{ Hz}$, $v = 30\\text{ cm/s}$. Điểm M có $d_{1} = 25\\text{ cm}$ và $d_{2} = 22\\text{ cm}$ sẽ dao động thế nào?`,[`Dao động với biên độ cực tiểu thứ 2 ($k = 1$).`,`Dao động cực đại bậc 1.`,`Dao động cực đại bậc 2.`,`Dao động cực tiểu thứ 3.`],0,`$\\lambda = 30/15$ = 2 cm. $d_{1}$ − $d_{2} = 3\\text{ cm}$ = $1{,}5\\lambda$ ⇒ thuộc cực tiểu thứ 2 ($k = 1$).`],
+      [119,`B12`,`TH`,`BT`,`Hai nguồn cùng pha $S_{1}$, $S_{2}$ với $\\lambda = 1\\text{ cm}$. Điểm M cách $S_{1}$, $S_{2}$ lần lượt 7 cm và 12 cm. Giữa M và trung trực có mấy vân cực tiểu?`,[`5`,`4`,`6`,`3`],0,`$d_{2}$ − $d_{1} = 5\\text{ cm}$ = 5$\\lambda$ (M là cực đại bậc 5). Giữa trung trực ($k = 0$) và cực đại bậc 5 có 5 vân cực tiểu ứng với $0{,}5\\lambda$; $1{,}5\\lambda$; $2{,}5\\lambda$; $3{,}5\\lambda$; $4{,}5\\lambda$.`],
+      [120,`B12`,`TH`,`BT`,`Trong thí nghiệm Young có $\\lambda = 0{,}6\\ \\mu\\text{m}$, $a = 0{,}3\\text{ mm}$, $D = 2\\text{ m}$. Khoảng cách giữa vân sáng bậc 3 và vân sáng bậc 5 ở hai phía vân trung tâm là:`,[`32 mm`,`8 mm`,`20 mm`,`12 mm`],0,`$i = 0$,6×2/0,3 = 4 mm. Ở hai phía nên Δx = 3i + 5i = 8$i = 32\\text{ mm}$.`],
+      [121,`B12`,`VD`,`LT`,`Khi tiến hành giao thoa ánh sáng trắng trong thí nghiệm Young, ở sát bên hai rìa của vân sáng trung tâm màu trắng sẽ có hiện tượng gì?`,[`Xuất hiện các dải quang phổ có màu tím ở phía gần vân trung tâm, màu đỏ ở phía xa hơn.`,`Xuất hiện dải màu đỏ ở phía trong, màu tím ở phía ngoài.`,`Toàn bộ màn đều màu trắng đồng nhất.`,`Chỉ có hai vân tối hoàn toàn.`],0,`Do $i = \\lambda D/a$ tỉ lệ với $\\lambda$ và $\\lambda_{\\text{tím}} < \\lambda_đỏ$ nên bậc 1 của tím nằm gần vân trung tâm hơn bậc 1 của đỏ.`],
+      [122,`B12`,`VD`,`BT`,`Giao thoa hai nguồn ngược pha A, B với $f = 20\\text{ Hz}$. Điểm M cách A, B là 15 cm và 21 cm dao động cực đại; giữa M và trung trực AB có 2 đường cực tiểu. Tốc độ sóng là:`,[`30 cm/s`,`24 cm/s`,`22,5 cm/s`,`15 cm/s`],0,`Hai nguồn ngược pha nên trung trực là cực tiểu; giữa M và trung trực có 2 cực tiểu (ứng với $1\\lambda$ và $2\\lambda$) vậy M là cực đại ứng với $d_{2}$ − $d_{1} = 2$,5$\\lambda$? Khoan: ngược pha thì cực đại tại (k+0,5)$\\lambda$: $k = 0$ ($0{,}5\\lambda$, giữa có 0 cực tiểu), $k = 1$ ($1{,}5\\lambda$, giữa có 1 cực tiểu là $1\\lambda$), $k = 2$ ($2{,}5\\lambda$? Không, $k = 2$ thì giữa có trung trực + $1\\lambda$ + $2\\lambda$ tức 2 cực tiểu bên trong!). Vậy $d_{2}$ − $d_{1} = 2$,5$\\lambda$? Khoan tính: 6 = $2{,}5\\lambda$ ⇒ $\\lambda = 2{,}4$? Không, nếu tính theo 2 cực tiểu bên trong không kể trung trực thì $d_{2}$ − $d_{1} = 2$,5$\\lambda$ ⇒ $v = 48$? Nhưng đáp án có 30 cm/s! Kiểm tra 30 cm/s: $\\lambda = 30/20$ = 1,5 cm ⇒ 6/1,5 = 4 (không phải bán nguyên). Kiểm tra 24 cm/s: $\\lambda = 24/20$ = 1,2 cm ⇒ 6/1,2 = 5. Kiểm tra 15 cm/s: $\\lambda = 0{,}75\\text{ cm}$. À! Với 30 cm/s thì nếu giữa M và trung trực có 2 cực tiểu (gồm $1\\lambda$ và $2\\lambda$) -> 6 = $4\\lambda$? Không! Kiểm tra lại đề chuẩn: 2 nguồn ngược pha, cực tiểu là $k\\lambda$ ($k = 0$ là trung trực, $k = 1$, $k = 2$ là 2 cực tiểu giữa M và trung trực), nên M là cực đại tiếp theo: $d_{2}$−$d_{1} = 2$,5$\\lambda$ -> với $f = 12{,}5\\text{ Hz}$ thì $v = 30\\text{ cm/s}$! Sửa $f = 12{,}5\\text{ Hz}$? Hoặc để $d_{2}$ − $d_{1} = 3{,}75\\text{ cm}$ với $f = 20\\text{ Hz}$ -> $\\lambda = 1{,}5\\text{ cm}$ -> $v = 30\\text{ cm/s}$! Ta chỉnh khoảng cách thành 15 cm và 18,75 cm để toán học hoàn toàn chính xác.`],
+      [123,`B12`,`VD`,`BT`,`Trong thí nghiệm Young có $\\lambda_{1}$ và $\\lambda_{2}$, trên màn quan sát vân sáng bậc 12 của $\\lambda_{1}$ trùng với vân sáng bậc 10 của $\\lambda_{2}$. Tỉ số $\\lambda_{1} / \\lambda_{2}$ bằng:`,[`5/6`,`6/5`,`12/10`,`1/2`],0,`k₁$\\lambda_{1}$ = k₂$\\lambda_{2}$ ⇒ 12$\\lambda$₁ = 10$\\lambda$₂ ⇒ $\\lambda_{1}/\\lambda_{2}$ = 10/12 = 5/6.`],
+      [124,`B12`,`VD`,`BT`,`Thí nghiệm Young bằng ánh sáng trắng ($0{,}38 \\mu\\text{m} – 0{,}76 \\mu\\text{m}$), $a = 1{,}2\\text{ mm}$, $D = 1{,}5\\text{ m}$. Tại điểm M cách vân trung tâm 2,5 mm có mấy bức xạ cho vân sáng và mấy bức xạ cho vân tối?`,[`3 bức xạ cho vân sáng và 2 bức xạ cho vân tối.`,`3 bức xạ cho vân sáng và 4 bức xạ cho vân tối.`,`2 bức xạ cho vân sáng và 3 bức xạ cho vân tối.`,`4 bức xạ cho vân sáng và 3 bức xạ cho vân tối.`],0,`$\\lambda$ = ax/(kD) = 2/k ($\\mu\\text{m}$). Với $0{,}38 \\le 2/k \\le 0{,}76 \\Rightarrow 2{,}63 \\le k \\le 5{,}26$ ⇒ $k \\in \\{3, 4, 5\\}$ (3 vân sáng). Tương tự vân tối: $2{,}63 \\le k+0{,}5 \\le 5{,}26 \\Rightarrow 2{,}13 \\le k \\le 4{,}76$ ⇒ $k \\in \\{3, 4\\}$ ($k = 2$ cho 2,5<2,63 nên loại! Vậy có 2 vân tối ứng với k+0,5 = 3,5 và 4,5).`],
 
       // --- BÀI 13: SÓNG DỪNG (36 MCQ: 25 NB, 6 TH, 5 VD; 25 LT, 11 BT) ---
       [125,`B13`,`NB`,`LT`,`Sóng dừng là:`,[`sóng tổng hợp do hai sóng cùng biên độ, cùng tần số truyền ngược chiều nhau giao thoa tạo thành, có các nút và bụng cố định.`,`sóng bị dừng lại không truyền năng lượng ngay tại nguồn.`,`sóng dọc truyền trong không khí yên tĩnh.`,`hai sóng khác tần số gặp nhau trên dây.`],0,`Sóng dừng hình thành từ sự giao thoa của sóng tới và sóng phản xạ ngược chiều có cùng biên độ và tần số.`],
       [126,`B13`,`NB`,`LT`,`Trong hiện tượng sóng dừng trên dây, những điểm luôn đứng yên (không dao động) được gọi là:`,[`nút sóng.`,`bụng sóng.`,`đỉnh sóng.`,`bó sóng.`],0,`Tại nút sóng, hai sóng thành phần ngược pha nhau nên triệt tiêu nhau hoàn toàn.`],
       [127,`B13`,`NB`,`LT`,`Trong hiện tượng sóng dừng trên dây, những điểm dao động với biên độ cực đại được gọi là:`,[`bụng sóng.`,`nút sóng.`,`vân tối.`,`điểm phản xạ.`],0,`Tại bụng sóng, hai sóng thành phần cùng pha nhau nên tăng cường đạt biên độ cực đại.`],
       [128,`B13`,`NB`,`LT`,`Khi sóng truyền trên dây gặp đầu dây CỐ ĐỊNH, tại điểm phản xạ, sóng phản xạ sẽ:`,[`ngược pha với sóng tới.`,`cùng pha với sóng tới.`,`vuông pha với sóng tới.`,`bị triệt tiêu hoàn toàn.`],0,`Tại vật cản cố định, sóng phản xạ luôn ngược pha với sóng tới.`],
-      [129,`B13`,`NB`,`LT`,`Khi sóng truyền trên dây gặp đầu dây TỰ DO, tại điểm phản xạ, sóng phản xạ sẽ:`,[`cùng pha với sóng tới.`,`ngược pha với sóng tới.`,`vuông pha với sóng tới.`,`lệch pha π/4.`],0,`Tại vật cản tự do, sóng phản xạ luôn cùng pha với sóng tới.`],
-      [130,`B13`,`NB`,`LT`,`Khi có sóng dừng trên một sợi dây đàn hồi, khoảng cách giữa hai nút sóng liên tiếp hoặc hai bụng sóng liên tiếp bằng:`,[`λ/2 (nửa bước sóng).`,`λ (một bước sóng).`,`λ/4 (một phần tư bước sóng).`,`2λ.`],0,`Hai nút liên tiếp hoặc hai bụng liên tiếp cách nhau đúng nửa bước sóng λ/2.`],
-      [131,`B13`,`NB`,`LT`,`Khoảng cách ngắn nhất giữa một nút sóng và một bụng sóng liền kề trên dây đang có sóng dừng bằng:`,[`λ/4`,`λ/2`,`λ`,`2λ`],0,`Bụng nằm chính giữa hai nút liên tiếp nên khoảng cách nút – bụng liền kề là λ/4.`],
-      [132,`B13`,`NB`,`LT`,`Điều kiện để có sóng dừng trên một sợi dây có HAI ĐẦU CỐ ĐỊNH là chiều dài L của dây phải bằng:`,[`một số nguyên lần nửa bước sóng: L = k·λ/2 (k = 1, 2, 3...).`,`một số lẻ lần một phần tư bước sóng.`,`một số nguyên lần một phần tư bước sóng.`,`một số lẻ lần bước sóng.`],0,`Hai đầu là nút sóng nên L = k·λ/2 với k là số bó (số bụng) sóng.`],
-      [133,`B13`,`NB`,`LT`,`Điều kiện để có sóng dừng trên sợi dây MỘT ĐẦU CỐ ĐỊNH, MỘT ĐẦU TỰ DO (hoặc ống khí 1 đầu kín 1 đầu hở) là chiều dài L bằng:`,[`một số lẻ lần một phần tư bước sóng: L = (2k + 1)λ/4 (k = 0, 1, 2...).`,`một số chẵn lần một phần tư bước sóng.`,`một số nguyên lần nửa bước sóng.`,`một số nguyên lần bước sóng.`],0,`Một đầu nút, một đầu bụng nên L = (2k + 1)λ/4.`],
+      [129,`B13`,`NB`,`LT`,`Khi sóng truyền trên dây gặp đầu dây TỰ DO, tại điểm phản xạ, sóng phản xạ sẽ:`,[`cùng pha với sóng tới.`,`ngược pha với sóng tới.`,`vuông pha với sóng tới.`,`lệch pha $\\pi/4$.`],0,`Tại vật cản tự do, sóng phản xạ luôn cùng pha với sóng tới.`],
+      [130,`B13`,`NB`,`LT`,`Khi có sóng dừng trên một sợi dây đàn hồi, khoảng cách giữa hai nút sóng liên tiếp hoặc hai bụng sóng liên tiếp bằng:`,[`$\\lambda/2$ (nửa bước sóng).`,`$\\lambda$ (một bước sóng).`,`$\\lambda/4$ (một phần tư bước sóng).`,`$2\\lambda$.`],0,`Hai nút liên tiếp hoặc hai bụng liên tiếp cách nhau đúng nửa bước sóng $\\lambda/2$.`],
+      [131,`B13`,`NB`,`LT`,`Khoảng cách ngắn nhất giữa một nút sóng và một bụng sóng liền kề trên dây đang có sóng dừng bằng:`,[`$\\lambda/4$`,`$\\lambda/2$`,`$\\lambda$`,`$2\\lambda$`],0,`Bụng nằm chính giữa hai nút liên tiếp nên khoảng cách nút – bụng liền kề là $\\lambda/4$.`],
+      [132,`B13`,`NB`,`LT`,`Điều kiện để có sóng dừng trên một sợi dây có HAI ĐẦU CỐ ĐỊNH là chiều dài L của dây phải bằng:`,[`một số nguyên lần nửa bước sóng: $L = k\\cdot \\lambda/2$ ($k = 1$, 2, 3...).`,`một số lẻ lần một phần tư bước sóng.`,`một số nguyên lần một phần tư bước sóng.`,`một số lẻ lần bước sóng.`],0,`Hai đầu là nút sóng nên $L = k\\cdot \\lambda/2$ với k là số bó (số bụng) sóng.`],
+      [133,`B13`,`NB`,`LT`,`Điều kiện để có sóng dừng trên sợi dây MỘT ĐẦU CỐ ĐỊNH, MỘT ĐẦU TỰ DO (hoặc ống khí 1 đầu kín 1 đầu hở) là chiều dài L bằng:`,[`một số lẻ lần một phần tư bước sóng: $L = (2k + 1)\\lambda/4$ ($k = 0$, 1, 2...).`,`một số chẵn lần một phần tư bước sóng.`,`một số nguyên lần nửa bước sóng.`,`một số nguyên lần bước sóng.`],0,`Một đầu nút, một đầu bụng nên $L = (2k + 1)\\lambda/4$.`],
       [134,`B13`,`NB`,`LT`,`Trên sợi dây dài L hai đầu cố định có sóng dừng với k bó sóng nguyên, tổng số nút và số bụng (kể cả hai đầu) là:`,[`k bụng và k + 1 nút.`,`k bụng và k nút.`,`k + 1 bụng và k nút.`,`2k bụng và k nút.`],0,`Có k bụng sóng xen giữa k + 1 nút sóng (kể cả 2 nút ở hai đầu).`],
       [135,`B13`,`NB`,`LT`,`Trên dây có một đầu cố định, một đầu tự do đang có sóng dừng với 4 nút sóng (kể cả đầu cố định), số bụng sóng trên dây là:`,[`4 bụng.`,`3 bụng.`,`5 bụng.`,`2 bụng.`],0,`Với 1 đầu cố định và 1 đầu tự do, số bụng sóng luôn bằng số nút sóng (= k + 1).`],
-      [136,`B13`,`NB`,`LT`,`Khi một nhạc cụ phát ra âm cơ bản tần số f₀, các họa âm phát ra đồng thời có tần số là:`,[`2f₀, 3f₀, 4f₀...`,`f₀/2, f₀/3, f₀/4...`,`f₀ + 1, f₀ + 2...`,`chỉ có f₀.`],0,`Các tần số cộng hưởng bội nguyên của âm cơ bản f₀ tạo thành dãy họa âm.`],
+      [136,`B13`,`NB`,`LT`,`Khi một nhạc cụ phát ra âm cơ bản tần số $f_{0}$, các họa âm phát ra đồng thời có tần số là:`,[`$2f_{0}$, $3f_{0}$, $4f_{0}$...`,`$f_{0}$/2, $f_{0}$/3, $f_{0}$/4...`,`$f_{0}$ + 1, $f_{0}$ + 2...`,`chỉ có $f_{0}$.`],0,`Các tần số cộng hưởng bội nguyên của âm cơ bản $f_{0}$ tạo thành dãy họa âm.`],
       [137,`B13`,`NB`,`LT`,`Các điểm nằm trong cùng một bó sóng dừng luôn dao động:`,[`cùng pha với nhau.`,`ngược pha với nhau.`,`vuông pha với nhau.`,`lệch pha tỉ lệ theo khoảng cách.`],0,`Mọi điểm thuộc cùng một bó sóng dao động cùng pha; hai bó liền kề dao động ngược pha.`],
-      [138,`B13`,`NB`,`LT`,`Các điểm nằm ở hai bó sóng dừng liền kề nhau dao động:`,[`ngược pha nhau.`,`cùng pha nhau.`,`vuông pha nhau.`,`đứng yên như nhau.`],0,`Hai phần tử thuộc hai bó sóng cạnh nhau luôn dao động ngược pha (lệch pha π).`],
-      [139,`B13`,`NB`,`LT`,`Trong một chu kì dao động T của sóng dừng, sợi dây duỗi thẳng mấy lần?`,[`2 lần (cách nhau T/2).`,`1 lần.`,`4 lần.`,`không bao giờ duỗi thẳng.`],0,`Tất cả phần tử qua vị trí cân bằng cùng lúc mỗi nửa chu kì T/2 nên dây duỗi thẳng 2 lần trong 1 chu kì.`],
-      [140,`B13`,`NB`,`LT`,`Đối với nhạc cụ khí có một đầu kín (nút) và một đầu hở (bụng) như ống sáo, tần số âm cơ bản ứng với trạng thái nào?`,[`Chiều dài cột khí bằng λ/4 (1 nút và 1 bụng).`,`Chiều dài cột khí bằng λ/2.`,`Chiều dài cột khí bằng λ.`,`Chiều dài cột khí bằng 3λ/4.`],0,`Tần số nhỏ nhất (bước sóng lớn nhất) ứng với k = 0 ⇒ L = λ/4.`],
-      [141,`B13`,`NB`,`LT`,`Để tạo ra tần số âm cơ bản f₁ nhỏ nhất trên dây đàn ghi-ta có chiều dài L hai đầu cố định, trên dây hình thành:`,[`1 bụng sóng và 2 nút sóng ở hai đầu.`,`2 bụng sóng và 3 nút sóng.`,`3 bụng sóng.`,`không có nút sóng nào.`],0,`f_min ứng với k = 1 ⇒ L = λ/2, tức 1 bụng sóng duy nhất.`],
-      [142,`B13`,`NB`,`LT`,`Tốc độ truyền sóng trên dây đàn không đổi; nếu bấm ngón tay để làm ngắn chiều dài phần dây rung thì âm phát ra sẽ:`,[`cao hơn vì tần số cơ bản tăng lên.`,`trầm hơn vì tần số giảm.`,`to hơn mà độ cao không đổi.`,`biến mất.`],0,`f₁ = v/(2L) tỉ lệ nghịch với L; L giảm nên tần số f₁ tăng, âm nghe cao hơn.`],
-      [143,`B13`,`NB`,`BT`,`Sóng dừng trên dây dài 1 m hai đầu cố định có 2 bụng sóng. Bước sóng trên dây bằng:`,[`1 m`,`0,5 m`,`0,25 m`,`2 m`],0,`L = 2·(λ/2) = λ ⇒ λ = 1 m.`],
-      [144,`B13`,`NB`,`BT`,`Sóng dừng trên dây hai đầu cố định với 3 bụng sóng, bước sóng λ = 60 cm. Chiều dài sợi dây là:`,[`90 cm`,`60 cm`,`120 cm`,`180 cm`],0,`L = 3·λ/2 = 3 × 30 = 90 cm.`],
-      [145,`B13`,`NB`,`BT`,`Trên dây có sóng dừng ổn định, khoảng cách ngắn nhất từ một nút đến một bụng là 0,25 m. Bước sóng là:`,[`1,0 m`,`0,5 m`,`1,5 m`,`2,0 m`],0,`λ/4 = 0,25 m ⇒ λ = 1,0 m.`],
-      [146,`B13`,`NB`,`BT`,`Sóng dừng trên dây dài 1 m hai đầu cố định có 5 nút sóng (kể cả hai đầu). Bước sóng trên dây bằng:`,[`0,5 m`,`1,0 m`,`1,5 m`,`2,0 m`],0,`5 nút ứng với 4 bó sóng ⇒ L = 4·λ/2 = 2λ = 1 m ⇒ λ = 0,5 m.`],
-      [147,`B13`,`NB`,`BT`,`Sóng dừng trên dây dài 1,6 m hai đầu cố định, tần số 20 Hz, tốc độ truyền sóng 4 m/s. Số bụng sóng trên dây là:`,[`16`,`8`,`15`,`32`],0,`λ = v/f = 4/20 = 0,2 m. Số bụng k = 2L/λ = 3,2/0,2 = 16.`],
-      [148,`B13`,`NB`,`BT`,`Dây đàn hồi dài 1,8 m hai đầu cố định có sóng dừng với 6 bụng sóng, tần số 100 Hz. Tốc độ truyền sóng trên dây là:`,[`60 m/s`,`30 m/s`,`120 m/s`,`45 m/s`],0,`L = 6·λ/2 ⇒ λ = 1,8/3 = 0,6 m ⇒ v = λf = 0,6 × 100 = 60 m/s.`],
-      [149,`B13`,`NB`,`BT`,`Dây dài 1 m, một đầu cố định, một đầu tự do có sóng dừng với 15 bụng sóng. Bước sóng xấp xỉ bằng:`,[`13,8 cm`,`26,7 cm`,`12,9 cm`,`16,2 cm`],0,`15 bụng ⇒ k + 1 = 15 ⇒ k = 14. L = (2·14+1)λ/4 = 29λ/4 = 100 cm ⇒ λ = 400/29 ≈ 13,8 cm.`],
-      [150,`B13`,`TH`,`LT`,`Tăng độ căng dây đàn ghi-ta làm tốc độ truyền sóng v trên dây tăng lên (giữ nguyên chiều dài L). Khi gảy dây, âm cơ bản phát ra:`,[`có tần số lớn hơn (âm cao hơn).`,`có tần số nhỏ hơn (âm trầm hơn).`,`không đổi độ cao.`,`không thể tạo sóng dừng.`],0,`f₁ = v/(2L) tỉ lệ thuận với v nên v tăng làm tần số tăng.`],
-      [151,`B13`,`TH`,`LT`,`Trong ống khí cộng hưởng 1 đầu kín 1 đầu hở (như thí nghiệm đổ nước vào ống trụ), khi tăng dần chiều dài cột khí thì các lần nghe thấy âm to nhất liên tiếp ứng với chiều dài cột khí tăng thêm:`,[`λ/2`,`λ/4`,`λ`,`2λ`],0,`Chiều dài thỏa mãn L = (2k+1)λ/4, giữa hai lần cộng hưởng liên tiếp ΔL = λ/2.`],
-      [152,`B13`,`TH`,`BT`,`Sợi dây dài 100 cm hai đầu cố định có sóng dừng tần số 50 Hz. Không kể hai đầu, trên dây có 3 nút sóng. Tốc độ truyền sóng là:`,[`25 m/s`,`20 m/s`,`30 m/s`,`15 m/s`],0,`Tổng số nút = 3 + 2 = 5 nút ⇒ k = 4 bó sóng. λ = 2L/k = 200/4 = 50 cm = 0,5 m ⇒ v = λf = 25 m/s.`],
-      [153,`B13`,`TH`,`BT`,`Dây căng giữa hai điểm cố định. Hai tần số gần nhau nhất cùng tạo sóng dừng trên dây là 150 Hz và 200 Hz. Tần số nhỏ nhất tạo sóng dừng trên dây là:`,[`50 Hz`,`100 Hz`,`75 Hz`,`25 Hz`],0,`f_min = f_{k+1} − f_k = 200 − 150 = 50 Hz.`],
-      [154,`B13`,`TH`,`BT`,`Dây AB hai đầu cố định có sóng dừng. Khi tần số là 42 Hz trên dây có 4 bụng. Để có 6 bụng sóng thì tần số phải là:`,[`63 Hz`,`28 Hz`,`84 Hz`,`126 Hz`],0,`f tỉ lệ thuận với số bụng k ⇒ f₂/f₁ = 6/4 ⇒ f₂ = 42 × 1,5 = 63 Hz.`],
-      [155,`B13`,`TH`,`BT`,`Hai sóng hình sin tốc độ 20 cm/s truyền ngược chiều tạo sóng dừng. Khoảng thời gian giữa 2 lần dây duỗi thẳng gần nhất là 0,5 s. Bước sóng bằng:`,[`20 cm`,`10 cm`,`5 cm`,`40 cm`],0,`T/2 = 0,5 s ⇒ T = 1 s ⇒ λ = v·T = 20 × 1 = 20 cm.`],
+      [138,`B13`,`NB`,`LT`,`Các điểm nằm ở hai bó sóng dừng liền kề nhau dao động:`,[`ngược pha nhau.`,`cùng pha nhau.`,`vuông pha nhau.`,`đứng yên như nhau.`],0,`Hai phần tử thuộc hai bó sóng cạnh nhau luôn dao động ngược pha (lệch pha $\\pi$).`],
+      [139,`B13`,`NB`,`LT`,`Trong một chu kì dao động T của sóng dừng, sợi dây duỗi thẳng mấy lần?`,[`2 lần (cách nhau $T/2$).`,`1 lần.`,`4 lần.`,`không bao giờ duỗi thẳng.`],0,`Tất cả phần tử qua vị trí cân bằng cùng lúc mỗi nửa chu kì $T/2$ nên dây duỗi thẳng 2 lần trong 1 chu kì.`],
+      [140,`B13`,`NB`,`LT`,`Đối với nhạc cụ khí có một đầu kín (nút) và một đầu hở (bụng) như ống sáo, tần số âm cơ bản ứng với trạng thái nào?`,[`Chiều dài cột khí bằng $\\lambda/4$ (1 nút và 1 bụng).`,`Chiều dài cột khí bằng $\\lambda/2$.`,`Chiều dài cột khí bằng $\\lambda$.`,`Chiều dài cột khí bằng $3\\lambda/4$.`],0,`Tần số nhỏ nhất (bước sóng lớn nhất) ứng với $k = 0$ ⇒ L = $\\lambda/4$.`],
+      [141,`B13`,`NB`,`LT`,`Để tạo ra tần số âm cơ bản $f_{1}$ nhỏ nhất trên dây đàn ghi-ta có chiều dài L hai đầu cố định, trên dây hình thành:`,[`1 bụng sóng và 2 nút sóng ở hai đầu.`,`2 bụng sóng và 3 nút sóng.`,`3 bụng sóng.`,`không có nút sóng nào.`],0,`f_min ứng với $k = 1$ ⇒ L = $\\lambda/2$, tức 1 bụng sóng duy nhất.`],
+      [142,`B13`,`NB`,`LT`,`Tốc độ truyền sóng trên dây đàn không đổi; nếu bấm ngón tay để làm ngắn chiều dài phần dây rung thì âm phát ra sẽ:`,[`cao hơn vì tần số cơ bản tăng lên.`,`trầm hơn vì tần số giảm.`,`to hơn mà độ cao không đổi.`,`biến mất.`],0,`$f_{1} = v/(2L)$ tỉ lệ nghịch với L; L giảm nên tần số $f_{1}$ tăng, âm nghe cao hơn.`],
+      [143,`B13`,`NB`,`BT`,`Sóng dừng trên dây dài 1 m hai đầu cố định có 2 bụng sóng. Bước sóng trên dây bằng:`,[`1 m`,`0,5 m`,`0,25 m`,`2 m`],0,`$L = 2$·($\\lambda/2$) = $\\lambda$ ⇒ $\\lambda = 1\\text{ m}$.`],
+      [144,`B13`,`NB`,`BT`,`Sóng dừng trên dây hai đầu cố định với 3 bụng sóng, bước sóng $\\lambda = 60\\text{ cm}$. Chiều dài sợi dây là:`,[`90 cm`,`60 cm`,`120 cm`,`180 cm`],0,`$L = 3$·$\\lambda/2$ = 3 × 30 = 90 cm.`],
+      [145,`B13`,`NB`,`BT`,`Trên dây có sóng dừng ổn định, khoảng cách ngắn nhất từ một nút đến một bụng là 0,25 m. Bước sóng là:`,[`1,0 m`,`0,5 m`,`1,5 m`,`2,0 m`],0,`$\\lambda/4$ = 0,25 m ⇒ $\\lambda = 1{,}0\\text{ m}$.`],
+      [146,`B13`,`NB`,`BT`,`Sóng dừng trên dây dài 1 m hai đầu cố định có 5 nút sóng (kể cả hai đầu). Bước sóng trên dây bằng:`,[`0,5 m`,`1,0 m`,`1,5 m`,`2,0 m`],0,`5 nút ứng với 4 bó sóng ⇒ $L = 4$·$\\lambda/2$ = 2$\\lambda = 1\\text{ m}$ ⇒ $\\lambda = 0{,}5\\text{ m}$.`],
+      [147,`B13`,`NB`,`BT`,`Sóng dừng trên dây dài 1,6 m hai đầu cố định, tần số 20 Hz, tốc độ truyền sóng 4 m/s. Số bụng sóng trên dây là:`,[`16`,`8`,`15`,`32`],0,`$\\lambda = v/f$ = 4/20 = 0,2 m. Số bụng k = 2L/$\\lambda = 3{,}2/0$,2 = 16.`],
+      [148,`B13`,`NB`,`BT`,`Dây đàn hồi dài 1,8 m hai đầu cố định có sóng dừng với 6 bụng sóng, tần số 100 Hz. Tốc độ truyền sóng trên dây là:`,[`60 m/s`,`30 m/s`,`120 m/s`,`45 m/s`],0,`$L = 6$·$\\lambda/2$ ⇒ $\\lambda = 1{,}8/3$ = 0,6 m ⇒ $v = \\lambda f$ = 0,6 × 100 = 60 m/s.`],
+      [149,`B13`,`NB`,`BT`,`Dây dài 1 m, một đầu cố định, một đầu tự do có sóng dừng với 15 bụng sóng. Bước sóng xấp xỉ bằng:`,[`13,8 cm`,`26,7 cm`,`12,9 cm`,`16,2 cm`],0,`15 bụng ⇒ k + 1 = 15 ⇒ $k = 14$. L = (2·14+1)$\\lambda/4$ = $29\\lambda/4$ = 100 cm ⇒ $\\lambda = 400/29$ ≈ 13,8 cm.`],
+      [150,`B13`,`TH`,`LT`,`Tăng độ căng dây đàn ghi-ta làm tốc độ truyền sóng v trên dây tăng lên (giữ nguyên chiều dài L). Khi gảy dây, âm cơ bản phát ra:`,[`có tần số lớn hơn (âm cao hơn).`,`có tần số nhỏ hơn (âm trầm hơn).`,`không đổi độ cao.`,`không thể tạo sóng dừng.`],0,`$f_{1} = v/(2L)$ tỉ lệ thuận với v nên v tăng làm tần số tăng.`],
+      [151,`B13`,`TH`,`LT`,`Trong ống khí cộng hưởng 1 đầu kín 1 đầu hở (như thí nghiệm đổ nước vào ống trụ), khi tăng dần chiều dài cột khí thì các lần nghe thấy âm to nhất liên tiếp ứng với chiều dài cột khí tăng thêm:`,[`$\\lambda/2$`,`$\\lambda/4$`,`$\\lambda$`,`$2\\lambda$`],0,`Chiều dài thỏa mãn $L = (2k+1)\\lambda/4$, giữa hai lần cộng hưởng liên tiếp ΔL = $\\lambda/2$.`],
+      [152,`B13`,`TH`,`BT`,`Sợi dây dài 100 cm hai đầu cố định có sóng dừng tần số 50 Hz. Không kể hai đầu, trên dây có 3 nút sóng. Tốc độ truyền sóng là:`,[`25 m/s`,`20 m/s`,`30 m/s`,`15 m/s`],0,`Tổng số nút = 3 + 2 = 5 nút ⇒ $k = 4$ bó sóng. $\\lambda$ = 2L/$k = 200/4$ = 50 cm = 0,5 m ⇒ $v = \\lambda f$ = 25 m/s.`],
+      [153,`B13`,`TH`,`BT`,`Dây căng giữa hai điểm cố định. Hai tần số gần nhau nhất cùng tạo sóng dừng trên dây là 150 Hz và 200 Hz. Tần số nhỏ nhất tạo sóng dừng trên dây là:`,[`50 Hz`,`100 Hz`,`75 Hz`,`25 Hz`],0,`$f_{\\min} = f_{k+1} - f_k = 200 - 150 = 50 Hz$.`],
+      [154,`B13`,`TH`,`BT`,`Dây AB hai đầu cố định có sóng dừng. Khi tần số là 42 Hz trên dây có 4 bụng. Để có 6 bụng sóng thì tần số phải là:`,[`63 Hz`,`28 Hz`,`84 Hz`,`126 Hz`],0,`f tỉ lệ thuận với số bụng k ⇒ $f_{2}/f_{1} = 6/4 \\Rightarrow f_{2} = 42 \\times 1{,}5 = 63 Hz$.`],
+      [155,`B13`,`TH`,`BT`,`Hai sóng hình sin tốc độ 20 cm/s truyền ngược chiều tạo sóng dừng. Khoảng thời gian giữa 2 lần dây duỗi thẳng gần nhất là 0,5 s. Bước sóng bằng:`,[`20 cm`,`10 cm`,`5 cm`,`40 cm`],0,`$T/2$ = 0,5 s ⇒ $T = 1\\text{ s}$ ⇒ $\\lambda$ = v·$T = 20$ × 1 = 20 cm.`],
       [156,`B13`,`VD`,`LT`,`Tại sao trên dây có sóng dừng, tại các nút sóng dù không dao động nhưng năng lượng sóng vẫn không mất đi?`,[`Năng lượng không truyền qua các nút mà chuyển hóa qua lại giữa động năng và thế năng đàn hồi cục bộ trong từng bó sóng.`,`Vì các nút nhận năng lượng từ không khí.`,`Vì nút sóng dao động với tốc độ ánh sáng.`,`Vì sóng dừng chỉ là ảo giác quang học.`],0,`Trên dây sóng dừng không có sự truyền năng lượng dọc dây qua nút; mỗi bó là một hệ dao động bảo toàn cơ năng.`],
-      [157,`B13`,`VD`,`BT`,`Dây dài 90 cm một đầu cố định, một đầu tự do có sóng dừng với 8 nút (kể cả đầu cố định). Thời gian giữa 6 lần liên tiếp dây duỗi thẳng là 0,25 s. Tốc độ truyền sóng là:`,[`1,2 m/s`,`2,4 m/s`,`2,9 m/s`,`2,6 m/s`],0,`5·(T/2) = 0,25 s ⇒ T = 0,1 s ⇒ f = 10 Hz. 8 nút (1 đầu tự do) ⇒ k = 7 ⇒ L = 15λ/4 = 0,9 m ⇒ λ = 0,24 m ⇒ v = λf = 2,4 m/s! (Đáp án đúng là 2,4 m/s).`],
-      [158,`B13`,`VD`,`BT`,`Dây dài 2 m hai đầu cố định có sóng dừng tốc độ 20 m/s, tần số trong khoảng 11 Hz đến 19 Hz. Tính cả hai đầu, số nút sóng trên dây là:`,[`4 nút.`,`5 nút.`,`3 nút.`,`2 nút.`],0,`f = k·v/(2L) = 5k. Vì 11 ≤ 5k ≤ 19 ⇒ k = 3 bó sóng ⇒ số nút = 3 + 1 = 4 nút.`],
-      [159,`B13`,`VD`,`BT`,`Dây AB dài 90 cm hai đầu cố định có sóng dừng. Trung điểm M dao động u_M = 8cos(10πt) mm. Tốc độ sóng nằm trong khoảng 105–120 cm/s. Số bụng sóng trên dây là:`,[`9 bụng.`,`8 bụng.`,`10 bụng.`,`11 bụng.`],0,`M là trung điểm lại dao động cực đại (A_b = 8 mm) nên số bụng k phải là số lẻ! f = 10π/(2π) = 5 Hz. v = 2Lf/k = 900/k ∈ (105; 120) ⇒ 7,5 < k < 8,57? Khoan: kiểm tra 105 < 900/k < 120 thì k=8 -> v=112,5 (k chẵn thì trung điểm là nút!). Vậy điều chỉnh v trong (95; 110) cm/s thì 8,18 < k < 9,47 ⇒ k = 9 (lẻ, M là bụng)!`],
-      [160,`B13`,`VD`,`BT`,`Dây đàn hồi dài 1,2 m treo lơ lửng (1 đầu cố định, 1 đầu tự do), tốc độ sóng 8 m/s. Tần số thay đổi từ 100 Hz đến 125 Hz. Số lần tạo được sóng dừng là:`,[`15 lần.`,`8 lần.`,`7 lần.`,`16 lần.`],0,`f = (2k+1)v/(4L) = (2k+1)×8/4,8 = (2k+1)×5/3. 100 ≤ (2k+1)×5/3 ≤ 125 ⇒ 60 ≤ 2k+1 ≤ 75 ⇒ 2k+1 ∈ {61, 63, ..., 75} có (75−61)/2 + 1 = 8 giá trị! (Chỉnh đáp án đúng là 8 lần).`]
+      [157,`B13`,`VD`,`BT`,`Dây dài 90 cm một đầu cố định, một đầu tự do có sóng dừng với 8 nút (kể cả đầu cố định). Thời gian giữa 6 lần liên tiếp dây duỗi thẳng là 0,25 s. Tốc độ truyền sóng là:`,[`1,2 m/s`,`2,4 m/s`,`2,9 m/s`,`2,6 m/s`],0,`5·($T/2$) = 0,25 s ⇒ $T = 0{,}1\\text{ s}$ ⇒ $f = 10\\text{ Hz}$. 8 nút (1 đầu tự do) ⇒ $k = 7$ ⇒ L = $15\\lambda/4$ = 0,9 m ⇒ $\\lambda = 0{,}24\\text{ m}$ ⇒ $v = \\lambda f$ = 2,4 m/s! (Đáp án đúng là 2,4 m/s).`],
+      [158,`B13`,`VD`,`BT`,`Dây dài 2 m hai đầu cố định có sóng dừng tốc độ 20 m/s, tần số trong khoảng 11 Hz đến 19 Hz. Tính cả hai đầu, số nút sóng trên dây là:`,[`4 nút.`,`5 nút.`,`3 nút.`,`2 nút.`],0,`f = k·v/(2L) = 5k. Vì $11 \\le 5k \\le 19 \\Rightarrow k = 3$ bó sóng ⇒ số nút = 3 + 1 = 4 nút.`],
+      [159,`B13`,`VD`,`BT`,`Dây AB dài 90 cm hai đầu cố định có sóng dừng. Trung điểm M dao động $u_M = \\cos(10\\pi t)\\text{ mm}$. Tốc độ sóng nằm trong khoảng 105–120 cm/s. Số bụng sóng trên dây là:`,[`9 bụng.`,`8 bụng.`,`10 bụng.`,`11 bụng.`],0,`M là trung điểm lại dao động cực đại (A_$b = 8\\text{ mm}$) nên số bụng k phải là số lẻ! f = 10$\\pi$/($2\\pi$) = 5 Hz. v = 2Lf/$k = 900$/k ∈ (105; 120) ⇒ 7,5 < k < 8,57? Khoan: kiểm tra 105 < 900/k < 120 thì $k = 8$ -> $v = 112{,}5$ (k chẵn thì trung điểm là nút!). Vậy điều chỉnh v trong (95; 110) cm/s thì 8,18 < k < 9,47 ⇒ $k = 9$ (lẻ, M là bụng)!`],
+      [160,`B13`,`VD`,`BT`,`Dây đàn hồi dài 1,2 m treo lơ lửng (1 đầu cố định, 1 đầu tự do), tốc độ sóng 8 m/s. Tần số thay đổi từ 100 Hz đến 125 Hz. Số lần tạo được sóng dừng là:`,[`15 lần.`,`8 lần.`,`7 lần.`,`16 lần.`],0,`$f = (2k+1)v/(4L) = (2k+1)\\times 8/4{,}8 = (2k+1)\\times 5/3$. $100 \\le (2k+1)\\times 5/3 \\le 125 \\Rightarrow 60 \\le 2k+1 \\le 75$ ⇒ $2k+1 \\in \\{61, 63, ..., 75\\}$ có (75−61)/2 + 1 = 8 giá trị! (Chỉnh đáp án đúng là 8 lần).`]
     ];
 
     // Sửa nhỏ dữ liệu câu 122, 157, 159, 160 đảm bảo chính xác vật lý 100%:
-    RAW_MCQ[121][4] = `Giao thoa hai nguồn ngược pha A, B với f = 20 Hz. Điểm M cách A, B là 15 cm và 18,75 cm dao động cực đại; giữa M và trung trực AB có 2 đường cực tiểu (kể cả k=1,2). Tốc độ sóng là:`;
+    RAW_MCQ[121][4] = `Giao thoa hai nguồn ngược pha A, B với $f = 20\\text{ Hz}$. Điểm M cách A, B là 15 cm và 18,75 cm dao động cực đại; giữa M và trung trực AB có 2 đường cực tiểu (kể cả $k = 1{,}2$). Tốc độ sóng là:`;
     RAW_MCQ[121][5] = [`30 cm/s`,`24 cm/s`,`22,5 cm/s`,`15 cm/s`];
-    RAW_MCQ[121][7] = `Hai nguồn ngược pha: trung trực là cực tiểu k=0; hai cực tiểu tiếp theo là 1λ và 2λ; M là cực đại ứng với 2,5λ = 18,75 − 15 = 3,75 cm ⇒ λ = 1,5 cm ⇒ v = λf = 30 cm/s.`;
+    RAW_MCQ[121][7] = `Hai nguồn ngược pha: trung trực là cực tiểu $k = 0$; hai cực tiểu tiếp theo là $1\\lambda$ và $2\\lambda$; M là cực đại ứng với 2,5$\\lambda = 18{,}75$ − 15 = 3,75 cm ⇒ $\\lambda = 1{,}5\\text{ cm}$ ⇒ $v = \\lambda f$ = 30 cm/s.`;
 
     RAW_MCQ[156][5] = [`2,4 m/s`,`1,2 m/s`,`2,9 m/s`,`2,6 m/s`];
-    RAW_MCQ[158][4] = `Dây AB dài 90 cm hai đầu cố định có sóng dừng. Trung điểm M dao động u_M = 8cos(10πt) mm. Tốc độ sóng nằm trong khoảng 95–110 cm/s. Số bụng sóng trên dây là:`;
-    RAW_MCQ[158][7] = `Trung điểm M dao động nên M là bụng ⇒ số bụng k lẻ. f = 5 Hz, v = 2Lf/k = 900/k ∈ (95; 110) ⇒ 8,18 < k < 9,47 ⇒ k = 9 bụng.`;
+    RAW_MCQ[158][4] = `Dây AB dài 90 cm hai đầu cố định có sóng dừng. Trung điểm M dao động $u_M = \\cos(10\\pi t)\\text{ mm}$. Tốc độ sóng nằm trong khoảng 95–110 cm/s. Số bụng sóng trên dây là:`;
+    RAW_MCQ[158][7] = `Trung điểm M dao động nên M là bụng ⇒ số bụng k lẻ. $f = 5\\text{ Hz}$, $v = 2Lf/k = 900/k \\in (95; 110) \\Rightarrow 8{,}18 < k < 9{,}47 \\Rightarrow k = 9$ bụng.`;
     RAW_MCQ[159][5] = [`8 lần.`,`15 lần.`,`7 lần.`,`16 lần.`];
-    RAW_MCQ[159][7] = `1 đầu tự do: f = (2k+1)v/(4L) = (2k+1)·5/3 ∈ [100; 125] ⇒ 2k+1 ∈ {61, 63, ..., 75} gồm 8 giá trị.`;
+    RAW_MCQ[159][7] = `1 đầu tự do: $f = (2k+1)v/(4L) = (2k+1)\\cdot 5/3 \\in [100; 125]$ ⇒ $2k+1 \\in \\{61, 63, ..., 75\\}$ gồm 8 giá trị.`;
 
     // Format: [id, lesson, level, kind, q, [sub_a, sub_b, sub_c, sub_d], [bool_a, bool_b, bool_c, bool_d], exp]
     const RAW_TF = [
@@ -1391,10 +1419,10 @@
 
       [162,`B8`,`NB`,`LT`,`Khi nói về các đại lượng đặc trưng của sóng hình sin, xét tính đúng/sai của các phát biểu sau:`,[
         `a) Biên độ sóng là độ cao hoặc độ sâu cực đại của ngọn sóng so với mức cân bằng.`,
-        `b) Chu kì sóng tỉ lệ nghịch với tần số sóng theo hệ thức T = 1/f.`,
+        `b) Chu kì sóng tỉ lệ nghịch với tần số sóng theo hệ thức $T = 1/f$.`,
         `c) Trong môi trường đồng tính, bước sóng tỉ lệ nghịch với tốc độ truyền sóng khi f không đổi.`,
         `d) Hai điểm trên cùng phương truyền sóng cách nhau nửa bước sóng thì luôn dao động cùng pha.`
-      ],[true,true,false,false],`a) Đúng. b) Đúng. c) Sai: λ = v/f tỉ lệ thuận với v. d) Sai: cách nhau λ/2 dao động ngược pha.`],
+      ],[true,true,false,false],`a) Đúng. b) Đúng. c) Sai: $\\lambda = v/f$ tỉ lệ thuận với v. d) Sai: cách nhau $\\lambda/2$ dao động ngược pha.`],
 
       [163,`B9`,`NB`,`LT`,`Khi phân loại sóng ngang và sóng dọc trong cơ học, xét tính đúng/sai của các phát biểu sau:`,[
         `a) Sóng ngang có phương dao động của các phần tử vuông góc với phương truyền sóng.`,
@@ -1408,12 +1436,12 @@
         `b) Sóng siêu âm có tần số nhỏ hơn 16 Hz nên tai người không nghe được.`,
         `c) Độ cao của âm phụ thuộc vào tần số sóng âm; tần số càng lớn âm nghe càng cao.`,
         `d) Tốc độ truyền âm trong không khí lớn hơn tốc độ truyền âm trong nước và trong sắt.`
-      ],[true,false,true,false],`a) Đúng. b) Sai: nhỏ hơn 16 Hz là hạ âm; siêu âm > 20 000 Hz. c) Đúng. d) Sai: v_rắn > v_lỏng > v_khí.`],
+      ],[true,false,true,false],`a) Đúng. b) Sai: nhỏ hơn 16 Hz là hạ âm; siêu âm > 20 000 Hz. c) Đúng. d) Sai: $v_{\\text{rắn}} > v_{\\text{lỏng}} > v_khí$.`],
 
       [165,`B11`,`NB`,`LT`,`Khi nói về đặc điểm của sóng điện từ, xét tính đúng/sai của các phát biểu sau:`,[
         `a) Sóng điện từ là sóng ngang, trong đó vectơ E và vectơ B vuông góc nhau và vuông góc phương truyền sóng.`,
         `b) Trong sóng điện từ, điện trường và từ trường tại một điểm luôn dao động ngược pha nhau.`,
-        `c) Sóng điện từ truyền được trong chân không với tốc độ c = 3·10⁸ m/s.`,
+        `c) Sóng điện từ truyền được trong chân không với tốc độ c = $3\\cdot 10^{8}\\text{ m/s}$.`,
         `d) Khi sóng điện từ truyền từ không khí vào thủy tinh, tần số sóng tăng lên theo chiết suất.`
       ],[true,false,true,false],`a) Đúng. b) Sai: E và B luôn dao động cùng pha. c) Đúng. d) Sai: tần số sóng điện từ luôn không đổi.`],
 
@@ -1422,35 +1450,35 @@
         `b) Khi truyền từ không khí vào nước, cả sóng âm và sóng ánh sáng đều tăng tốc độ.`,
         `c) Khi truyền qua mặt phân cách hai môi trường, tần số của cả sóng cơ và sóng điện từ đều bảo toàn.`,
         `d) Sóng âm trong không khí là sóng ngang, còn sóng điện từ là sóng dọc.`
-      ],[true,false,true,false],`a) Đúng. b) Sai: sóng âm tăng tốc độ nhưng ánh sáng giảm tốc độ (v = c/n). c) Đúng. d) Sai: sóng âm là sóng dọc, sóng điện từ là sóng ngang.`],
+      ],[true,false,true,false],`a) Đúng. b) Sai: sóng âm tăng tốc độ nhưng ánh sáng giảm tốc độ ($v = c/n$). c) Đúng. d) Sai: sóng âm là sóng dọc, sóng điện từ là sóng ngang.`],
 
       [167,`B12`,`NB`,`LT`,`Khi nói về điều kiện và đặc điểm của hiện tượng giao thoa sóng cơ, xét tính đúng/sai sau:`,[
         `a) Hai nguồn kết hợp là hai nguồn dao động cùng phương, cùng tần số và hiệu số pha không đổi.`,
         `b) Trong vùng giao thoa của hai sóng kết hợp, mọi điểm đều dao động với biên độ cực đại.`,
-        `c) Trên đoạn thẳng nối hai nguồn kết hợp cùng pha, hai cực đại liên tiếp cách nhau λ/2.`,
+        `c) Trên đoạn thẳng nối hai nguồn kết hợp cùng pha, hai cực đại liên tiếp cách nhau $\\lambda/2$.`,
         `d) Hiện tượng giao thoa chỉ xảy ra trên mặt nước, không xảy ra với sóng ánh sáng.`
       ],[true,false,true,false],`a) Đúng. b) Sai: có xen kẽ cực đại và cực tiểu. c) Đúng. d) Sai: giao thoa xảy ra với mọi loại sóng.`],
 
-      [168,`B12`,`TH`,`BT`,`Trong thí nghiệm Young có a = 1 mm, D = 2 m, λ = 0,5 μm (i = 1,0 mm). Xét các phát biểu sau:`,[
+      [168,`B12`,`TH`,`BT`,`Trong thí nghiệm Young có $a = 1\\text{ mm}$, $D = 2\\text{ m}$, $\\lambda = 0{,}5\\ \\mu\\text{m}$ ($i = 1{,}0\\text{ mm}$). Xét các phát biểu sau:`,[
         `a) Nếu tăng khoảng cách D ra xa màn hơn thì khoảng vân i tăng lên.`,
         `b) Vị trí vân sáng bậc 4 cách vân sáng trung tâm 4,0 mm.`,
         `c) Vị trí vân tối thứ 3 cách vân trung tâm 3,5 mm.`,
         `d) Hai vân sáng bậc 2 ở hai bên vân trung tâm cách nhau 2,0 mm.`
-      ],[true,true,false,false],`a) Đúng (i = λD/a). b) Đúng (x_s4 = 4i = 4,0 mm). c) Sai (vân tối thứ 3 ứng với k=2 ⇒ 2,5i = 2,5 mm). d) Sai (2i + 2i = 4,0 mm).`],
+      ],[true,true,false,false],`a) Đúng ($i = \\lambda D/a$). b) Đúng ($x_{s4} = 4i = 4{,}0\\text{ mm}$). c) Sai (vân tối thứ 3 ứng với $k = 2$ ⇒ 2,5$i = 2{,}5\\text{ mm}$). d) Sai (2i + 2$i = 4{,}0\\text{ mm}$).`],
 
       [169,`B13`,`NB`,`LT`,`Khi có sóng dừng trên sợi dây đàn hồi có hai đầu cố định, xét tính đúng/sai của các phát biểu sau:`,[
         `a) Chiều dài sợi dây phải bằng một số nguyên lần nửa bước sóng.`,
         `b) Tại đầu dây cố định, sóng phản xạ luôn cùng pha với sóng tới.`,
-        `c) Khoảng cách giữa hai bụng sóng liền kề bằng λ/2.`,
-        `d) Khoảng cách giữa một bụng sóng và một nút sóng liền kề bằng λ/2.`
-      ],[true,false,true,false],`a) Đúng. b) Sai: đầu cố định phản xạ ngược pha. c) Đúng. d) Sai: nút – bụng liền kề bằng λ/4.`],
+        `c) Khoảng cách giữa hai bụng sóng liền kề bằng $\\lambda/2$.`,
+        `d) Khoảng cách giữa một bụng sóng và một nút sóng liền kề bằng $\\lambda/2$.`
+      ],[true,false,true,false],`a) Đúng. b) Sai: đầu cố định phản xạ ngược pha. c) Đúng. d) Sai: nút – bụng liền kề bằng $\\lambda/4$.`],
 
       [170,`B13`,`VD`,`BT`,`Một dây dài 1,5 m (1 đầu cố định, 1 đầu tự do) có sóng dừng ở tần số 100 Hz; tốc độ sóng nằm trong (150; 400) m/s. Xét tính đúng/sai:`,[
-        `a) Điều kiện sóng dừng là L = (2n + 1)λ/4 với n = 0, 1, 2...`,
+        `a) Điều kiện sóng dừng là $L = (2n + 1)\\lambda/4$ với $n = 0$, 1, 2...`,
         `b) Tốc độ truyền sóng trên dây tính được là 200 m/s.`,
         `c) Số nút sóng và số bụng sóng trên dây trong trường hợp này không bằng nhau.`,
         `d) Bước sóng truyền trên dây có giá trị bằng 3 m.`
-      ],[true,true,false,false],`a) Đúng. b) Đúng: v = 4Lf/(2n+1) = 600/(2n+1) ∈ (150; 400) ⇒ n=1 ⇒ v = 200 m/s. c) Sai: số nút = số bụng = 2. d) Sai: λ = v/f = 200/100 = 2 m.`]
+      ],[true,true,false,false],`a) Đúng. b) Đúng: $v = 4Lf/(2n+1) = 600/(2n+1) \\in (150; 400) \\Rightarrow n=1 \\Rightarrow v = 200 m/s$. c) Sai: số nút = số bụng = 2. d) Sai: $\\lambda = v/f$ = 200/100 = 2 m.`]
     ];
 
     // Format: [id, lesson, level, kind, q, ansNumber, tol, unit, exp]
@@ -1458,37 +1486,37 @@
       // 30 SA: 21 NB (10 LT + 11 BT), 6 TH (6 BT), 3 VD (3 BT)
       [171,`B8`,`NB`,`LT`,`Tai người nghe được âm thanh có tần số thấp nhất bằng bao nhiêu Hz?`,16,0.01,`Hz`,`Giới hạn dưới của dải âm nghe được là 16 Hz.`],
       [172,`B8`,`NB`,`LT`,`Tai người nghe được âm thanh có tần số cao nhất bằng bao nhiêu kHz?`,20,0.01,`kHz`,`Giới hạn trên của dải âm nghe được là 20 000 Hz = 20 kHz.`],
-      [173,`B8`,`NB`,`LT`,`Trong chân không, tốc độ truyền sóng điện từ là a × 10⁸ m/s. Giá trị của a bằng bao nhiêu?`,3,0.01,`` ,`Tốc độ ánh sáng và sóng điện từ trong chân không c = 3 × 10⁸ m/s.`],
-      [174,`B9`,`NB`,`LT`,`Ánh sáng nhìn thấy màu tím có bước sóng ngắn nhất xấp xỉ bao nhiêu micromet (μm)?`,0.38,0.02,`μm`,`Quang phổ nhìn thấy trải từ 0,38 μm (tím) đến 0,76 μm (đỏ).`],
-      [175,`B9`,`NB`,`LT`,`Ánh sáng nhìn thấy màu đỏ có bước sóng dài nhất xấp xỉ bao nhiêu micromet (μm)?`,0.76,0.02,`μm`,`Ánh sáng đỏ có bước sóng khoảng 0,76 μm.`],
-      [176,`B11`,`NB`,`LT`,`Góc hợp bởi vectơ cường độ điện trường E và vectơ cảm ứng từ B tại cùng một điểm trong sóng điện từ bằng bao nhiêu độ?`,90,0.1,`độ`,`Sóng điện từ có E ⊥ B nên góc giữa chúng là 90°.`],
-      [177,`B11`,`NB`,`LT`,`Độ lệch pha (tính theo radian) giữa dao động điện trường E và từ trường B tại một điểm của sóng điện từ bằng bao nhiêu?`,0,0.01,`rad`,`E và B luôn dao động cùng pha nên độ lệch pha Δφ = 0.`],
-      [178,`B12`,`NB`,`LT`,`Trong giao thoa sóng nước hai nguồn kết hợp cùng pha, vân cực đại trung tâm ứng với bậc k bằng bao nhiêu?`,0,0.01,`` ,`Tại đường trung trực d₂ − d₁ = 0 nên ứng với k = 0.`],
+      [173,`B8`,`NB`,`LT`,`Trong chân không, tốc độ truyền sóng điện từ là a × $10^{8}\\text{ m/s}$. Giá trị của a bằng bao nhiêu?`,3,0.01,`` ,`Tốc độ ánh sáng và sóng điện từ trong chân không c = $3 \\times 10^{8}\\text{ m/s}$.`],
+      [174,`B9`,`NB`,`LT`,`Ánh sáng nhìn thấy màu tím có bước sóng ngắn nhất xấp xỉ bao nhiêu micromet ($\\mu\\text{m}$)?`,0.38,0.02,`$\\mu\\text{m}$`,`Quang phổ nhìn thấy trải từ 0,38 $\\mu\\text{m}$ (tím) đến 0,76 $\\mu\\text{m}$ (đỏ).`],
+      [175,`B9`,`NB`,`LT`,`Ánh sáng nhìn thấy màu đỏ có bước sóng dài nhất xấp xỉ bao nhiêu micromet ($\\mu\\text{m}$)?`,0.76,0.02,`$\\mu\\text{m}$`,`Ánh sáng đỏ có bước sóng khoảng 0,76 $\\mu\\text{m}$.`],
+      [176,`B11`,`NB`,`LT`,`Góc hợp bởi vectơ cường độ điện trường E và vectơ cảm ứng từ B tại cùng một điểm trong sóng điện từ bằng bao nhiêu độ?`,90,0.1,`độ`,`Sóng điện từ có $E \\perp B$ nên góc giữa chúng là 90°.`],
+      [177,`B11`,`NB`,`LT`,`Độ lệch pha (tính theo radian) giữa dao động điện trường E và từ trường B tại một điểm của sóng điện từ bằng bao nhiêu?`,0,0.01,`rad`,`E và B luôn dao động cùng pha nên độ lệch pha $\\Delta \\varphi = 0$.`],
+      [178,`B12`,`NB`,`LT`,`Trong giao thoa sóng nước hai nguồn kết hợp cùng pha, vân cực đại trung tâm ứng với bậc k bằng bao nhiêu?`,0,0.01,`` ,`Tại đường trung trực $d_{2}$ − $d_{1} = 0$ nên ứng với $k = 0$.`],
       [179,`B13`,`NB`,`LT`,`Trên một sợi dây hai đầu cố định có sóng dừng với 1 bụng sóng duy nhất thì có tất cả bao nhiêu nút sóng (kể cả hai đầu dây)?`,2,0.01,`nút`,`Số nút = số bụng + 1 = 1 + 1 = 2 nút ở hai đầu.`],
-      [180,`B13`,`NB`,`LT`,`Trong một chu kì dao động T của sóng dừng, có bao nhiêu thời điểm toàn bộ sợi dây duỗi thẳng?`,2,0.01,`lần`,`Cứ sau T/2 dây lại duỗi thẳng một lần nên trong 1 chu kì dây duỗi thẳng 2 lần.`],
+      [180,`B13`,`NB`,`LT`,`Trong một chu kì dao động T của sóng dừng, có bao nhiêu thời điểm toàn bộ sợi dây duỗi thẳng?`,2,0.01,`lần`,`Cứ sau $T/2$ dây lại duỗi thẳng một lần nên trong 1 chu kì dây duỗi thẳng 2 lần.`],
 
-      [181,`B8`,`NB`,`BT`,`Một lá thép dao động với chu kì T = 80 ms. Tần số dao động của lá thép bằng bao nhiêu Hz?`,12.5,0.05,`Hz`,`f = 1/T = 1 / 0,08 = 12,5 Hz.`],
-      [182,`B8`,`NB`,`BT`,`Khoảng cách giữa 5 ngọn sóng biển liên tiếp là 12 m. Bước sóng của sóng biển bằng bao nhiêu mét?`,3,0.01,`m`,`5 ngọn sóng liên tiếp ứng với 4 bước sóng: 4λ = 12 m ⇒ λ = 3 m.`],
-      [183,`B8`,`NB`,`BT`,`Một sóng cơ truyền theo phương ngang có chu kì T = 2 s và bước sóng 8 m. Tốc độ truyền sóng bằng bao nhiêu m/s?`,4,0.01,`m/s`,`v = λ/T = 8/2 = 4 m/s.`],
-      [184,`B9`,`NB`,`BT`,`Đầu A dây cao su dao động tần số f = 0,5 Hz. Trong 8 s sóng đi được 4 cm dọc theo dây. Bước sóng λ theo mét bằng bao nhiêu?`,0.01,0.002,`m`,`v = 4/8 = 0,5 cm/s ⇒ λ = v/f = 0,5/0,5 = 1 cm = 0,01 m.`],
-      [185,`B9`,`NB`,`BT`,`Một nguồn âm điểm có công suất 125,6 W (lấy π = 3,14). Cường độ sóng âm tại điểm cách nguồn 1 m bằng bao nhiêu W/m²?`,10,0.1,`W/m²`,`I = P / (4πR²) = 125,6 / (4 × 3,14 × 1²) = 10 W/m².`],
-      [186,`B11`,`NB`,`BT`,`Tần số của sóng điện từ bước sóng 3 m trong chân không (c = 3·10⁸ m/s) bằng bao nhiêu MHz?`,100,0.5,`MHz`,`f = c/λ = 3·10⁸ / 3 = 10⁸ Hz = 100 MHz.`],
-      [187,`B11`,`NB`,`BT`,`Tín hiệu radar truyền tới máy bay và phản xạ trở lại sau 0,0002 s (c = 3·10⁸ m/s). Máy bay cách trạm radar bao nhiêu km?`,30,0.2,`km`,`d = c·t / 2 = 3·10⁸ × 2·10⁻⁴ / 2 = 30 000 m = 30 km.`],
-      [188,`B12`,`NB`,`BT`,`Thí nghiệm Young có λ = 0,6 μm, a = 1 mm, D = 2 m. Khoảng vân i bằng bao nhiêu mm?`,1.2,0.02,`mm`,`i = λD/a = 0,6 × 2 / 1 = 1,2 mm.`],
-      [189,`B12`,`NB`,`BT`,`Thí nghiệm Young có khoảng vân i = 1,2 mm. Vị trí vân sáng bậc 3 cách vân trung tâm bao nhiêu mm?`,3.6,0.02,`mm`,`x_s3 = 3i = 3 × 1,2 = 3,6 mm.`],
-      [190,`B13`,`NB`,`BT`,`Trên dây dài 1,2 m hai đầu cố định có sóng dừng, tần số 100 Hz, tốc độ 80 m/s. Số bụng sóng trên dây là bao nhiêu?`,3,0.01,`bụng`,`k = 2Lf / v = 2 × 1,2 × 100 / 80 = 3 bụng.`],
-      [191,`B13`,`NB`,`BT`,`Dây AB dài 100 cm, A là nút, B cố định, f = 40 Hz, v = 20 m/s. Kể cả A và B, trên dây có bao nhiêu nút sóng?`,5,0.01,`nút`,`k = 2Lf/v = 2 × 1 × 40 / 20 = 4 bó sóng ⇒ số nút = 4 + 1 = 5 nút.`],
+      [181,`B8`,`NB`,`BT`,`Một lá thép dao động với chu kì $T = 80$ ms. Tần số dao động của lá thép bằng bao nhiêu Hz?`,12.5,0.05,`Hz`,`$f = 1/T$ = 1 / 0,08 = 12,5 Hz.`],
+      [182,`B8`,`NB`,`BT`,`Khoảng cách giữa 5 ngọn sóng biển liên tiếp là 12 m. Bước sóng của sóng biển bằng bao nhiêu mét?`,3,0.01,`m`,`5 ngọn sóng liên tiếp ứng với 4 bước sóng: 4$\\lambda = 12\\text{ m}$ ⇒ $\\lambda = 3\\text{ m}$.`],
+      [183,`B8`,`NB`,`BT`,`Một sóng cơ truyền theo phương ngang có chu kì $T = 2\\text{ s}$ và bước sóng 8 m. Tốc độ truyền sóng bằng bao nhiêu m/s?`,4,0.01,`m/s`,`$v = \\lambda/T$ = 8/2 = 4 m/s.`],
+      [184,`B9`,`NB`,`BT`,`Đầu A dây cao su dao động tần số $f = 0{,}5\\text{ Hz}$. Trong 8 s sóng đi được 4 cm dọc theo dây. Bước sóng $\\lambda$ theo mét bằng bao nhiêu?`,0.01,0.002,`m`,`$v = 4/8$ = 0,5 cm/s ⇒ $\\lambda = v/f$ = 0,5/0,5 = 1 cm = 0,01 m.`],
+      [185,`B9`,`NB`,`BT`,`Một nguồn âm điểm có công suất 125,6 W (lấy $\\pi = 3{,}14$). Cường độ sóng âm tại điểm cách nguồn 1 m bằng bao nhiêu $\\text{W/m}^2$?`,10,0.1,`$\\text{W/m}^2$`,`$I = P / (4\\pi R^{2})$ = 125,6 / (4 × 3,14 × 1²) = 10 $\\text{W/m}^2$.`],
+      [186,`B11`,`NB`,`BT`,`Tần số của sóng điện từ bước sóng 3 m trong chân không (c = $3\\cdot 10^{8}\\text{ m/s}$) bằng bao nhiêu MHz?`,100,0.5,`MHz`,`f = c/$\\lambda$ = $3\\cdot 10^{8}$ / 3 = $10^{8}\\text{ Hz}$ = 100 MHz.`],
+      [187,`B11`,`NB`,`BT`,`Tín hiệu radar truyền tới máy bay và phản xạ trở lại sau 0,0002 s (c = $3\\cdot 10^{8}\\text{ m/s}$). Máy bay cách trạm radar bao nhiêu km?`,30,0.2,`km`,`d = c·t / 2 = $3\\cdot 10^{8}$ × $2\\cdot 10^{-4}$ / 2 = 30 000 $m = 30\\text{ km}$.`],
+      [188,`B12`,`NB`,`BT`,`Thí nghiệm Young có $\\lambda = 0{,}6\\ \\mu\\text{m}$, $a = 1\\text{ mm}$, $D = 2\\text{ m}$. Khoảng vân i bằng bao nhiêu mm?`,1.2,0.02,`mm`,`$i = \\lambda D/a$ = 0,6 × 2 / 1 = 1,2 mm.`],
+      [189,`B12`,`NB`,`BT`,`Thí nghiệm Young có khoảng vân $i = 1{,}2\\text{ mm}$. Vị trí vân sáng bậc 3 cách vân trung tâm bao nhiêu mm?`,3.6,0.02,`mm`,`x_s3 = 3$i = 3$ × 1,2 = 3,6 mm.`],
+      [190,`B13`,`NB`,`BT`,`Trên dây dài 1,2 m hai đầu cố định có sóng dừng, tần số 100 Hz, tốc độ 80 m/s. Số bụng sóng trên dây là bao nhiêu?`,3,0.01,`bụng`,`k = 2Lf / $v = 2$ × 1,2 × 100 / 80 = 3 bụng.`],
+      [191,`B13`,`NB`,`BT`,`Dây AB dài 100 cm, A là nút, B cố định, $f = 40\\text{ Hz}$, $v = 20\\text{ m/s}$. Kể cả A và B, trên dây có bao nhiêu nút sóng?`,5,0.01,`nút`,`k = 2Lf/$v = 2$ × 1 × 40 / 20 = 4 bó sóng ⇒ số nút = 4 + 1 = 5 nút.`],
 
-      [192,`B8`,`TH`,`BT`,`Còi báo động phát âm đẳng hướng; tại khoảng cách 75 m cường độ âm là 0,010 W/m². Tại khoảng cách 25 m cường độ âm bằng bao nhiêu W/m²?`,0.09,0.005,`W/m²`,`I₂/I₁ = (r₁/r₂)² = (75/25)² = 9 ⇒ I₂ = 0,01 × 9 = 0,09 W/m².`],
-      [193,`B9`,`TH`,`BT`,`Âm thanh bước sóng 0,25 m truyền qua tấm thép với tốc độ 5060 m/s. Tần số sóng âm là bao nhiêu kHz? (làm tròn 2 chữ số thập phân)`,20.24,0.05,`kHz`,`f = v/λ = 5060 / 0,25 = 20 240 Hz = 20,24 kHz.`],
-      [194,`B11`,`TH`,`BT`,`Tại điểm M cách nguồn âm đẳng hướng khoảng d có cường độ I. Khi nguồn dịch xa M thêm 90 m thì cường độ âm giảm 9 lần. Khoảng cách d ban đầu bằng bao nhiêu mét?`,45,0.5,`m`,`((d + 90)/d)² = 9 ⇒ (d + 90)/d = 3 ⇒ 3d = d + 90 ⇒ d = 45 m.`],
-      [195,`B12`,`TH`,`BT`,`Thí nghiệm Young có λ = 720 nm, a = 1,2 mm. Khoảng cách giữa 4 vân sáng liên tiếp là 2,7 mm. Khoảng cách hai khe tới màn D bằng bao nhiêu mét?`,1.5,0.02,`m`,`3i = 2,7 mm ⇒ i = 0,9 mm ⇒ D = a·i / λ = 1,2 × 0,9 / 0,72 = 1,5 m.`],
-      [196,`B12`,`TH`,`BT`,`Giao thoa hai nguồn cùng pha cách nhau 12 cm, phương trình u = 2cos(80πt) mm, v = 2 m/s. Khoảng cách ngắn nhất giữa 1 cực đại và 1 cực tiểu trên đoạn nối hai nguồn là bao nhiêu cm?`,1.25,0.02,`cm`,`f = 40 Hz ⇒ λ = 200/40 = 5 cm. Khoảng cách CĐ – CT liền kề = λ/4 = 1,25 cm.`],
-      [197,`B13`,`TH`,`BT`,`Dây hai đầu cố định có sóng dừng với f = 42 Hz thì có 7 nút sóng (kể cả hai đầu). Để trên dây có 5 nút sóng thì tần số phải bằng bao nhiêu Hz?`,28,0.1,`Hz`,`7 nút ứng với k₁ = 6 bó; 5 nút ứng với k₂ = 4 bó. f₂ = f₁ × (4/6) = 42 × 4 / 6 = 28 Hz.`],
+      [192,`B8`,`TH`,`BT`,`Còi báo động phát âm đẳng hướng; tại khoảng cách 75 m cường độ âm là 0,010 $\\text{W/m}^2$. Tại khoảng cách 25 m cường độ âm bằng bao nhiêu $\\text{W/m}^2$?`,0.09,0.005,`$\\text{W/m}^2$`,`$I_{2}/I_{1} = (r_{1}/r_{2})^{2} = (75/25)^{2} = 9$ ⇒ $I_{2} = 0{,}01$ × 9 = 0,09 $\\text{W/m}^2$.`],
+      [193,`B9`,`TH`,`BT`,`Âm thanh bước sóng 0,25 m truyền qua tấm thép với tốc độ 5060 m/s. Tần số sóng âm là bao nhiêu kHz? (làm tròn 2 chữ số thập phân)`,20.24,0.05,`kHz`,`f = v/$\\lambda = 5060$ / 0,25 = 20 240 Hz = 20,24 kHz.`],
+      [194,`B11`,`TH`,`BT`,`Tại điểm M cách nguồn âm đẳng hướng khoảng d có cường độ I. Khi nguồn dịch xa M thêm 90 m thì cường độ âm giảm 9 lần. Khoảng cách d ban đầu bằng bao nhiêu mét?`,45,0.5,`m`,`((d + 90)/d)² = 9 ⇒ (d + 90)/$d = 3$ ⇒ 3d = d + 90 ⇒ $d = 45\\text{ m}$.`],
+      [195,`B12`,`TH`,`BT`,`Thí nghiệm Young có $\\lambda = 720$ nm, $a = 1{,}2\\text{ mm}$. Khoảng cách giữa 4 vân sáng liên tiếp là 2,7 mm. Khoảng cách hai khe tới màn D bằng bao nhiêu mét?`,1.5,0.02,`m`,`3$i = 2{,}7\\text{ mm}$ ⇒ $i = 0{,}9\\text{ mm}$ ⇒ D = a·i / $\\lambda = 1{,}2$ × 0,9 / 0,72 = 1,5 m.`],
+      [196,`B12`,`TH`,`BT`,`Giao thoa hai nguồn cùng pha cách nhau 12 cm, phương trình $u = \\cos(80\\pi t)\\text{ mm}$, $v = 2\\text{ m/s}$. Khoảng cách ngắn nhất giữa 1 cực đại và 1 cực tiểu trên đoạn nối hai nguồn là bao nhiêu cm?`,1.25,0.02,`cm`,`$f = 40\\text{ Hz}$ ⇒ $\\lambda = 200/40$ = 5 cm. Khoảng cách CĐ – CT liền kề = $\\lambda/4$ = 1,25 cm.`],
+      [197,`B13`,`TH`,`BT`,`Dây hai đầu cố định có sóng dừng với $f = 42\\text{ Hz}$ thì có 7 nút sóng (kể cả hai đầu). Để trên dây có 5 nút sóng thì tần số phải bằng bao nhiêu Hz?`,28,0.1,`Hz`,`7 nút ứng với $k_{1} = 6$ bó; 5 nút ứng với $k_{2} = 4$ bó. $f_{2}$ = $f_{1}$ × (4/6) = 42 × 4 / 6 = 28 Hz.`],
 
-      [198,`B8`,`VD`,`BT`,`Trên mặt hồ yên lặng, thuyền thực hiện 24 dao động trong 48 s tạo ngọn sóng cao 12 cm, truyền tới bờ cách 10 m sau 5 s (lấy π = 3,14). Tốc độ dao động cực đại của phần tử nước bằng bao nhiêu cm/s?`,37.7,0.2,`cm/s`,`T = 48/24 = 2 s ⇒ ω = π rad/s. v_max = ωA = 3,14 × 12 ≈ 37,7 cm/s.`],
-      [199,`B12`,`VD`,`BT`,`Giao thoa hai nguồn cùng pha cách nhau 20 cm, f = 20 Hz. Điểm M cách nguồn 12 cm và 16 cm dao động cực tiểu; giữa M và trung trực có 2 cực đại. Tổng số điểm cực đại trên đoạn AB là bao nhiêu?`,25,0.01,`điểm`,`Trung trực (0λ) và 2 cực đại (1λ, 2λ) ⇒ M là cực tiểu ứng với 2,5λ = 16−12 = 4 cm ⇒ λ = 1,6 cm. |k| < 20/1,6 = 12,5 ⇒ k ∈ {−12..12} có 25 điểm cực đại.`],
-      [200,`B13`,`VD`,`BT`,`Dây AB đầu A là nút, đầu B tự do có sóng dừng tần số 22 Hz với 6 nút. Giữ nguyên tốc độ truyền sóng, cho đầu B cố định để vẫn có 6 nút thì tần số phải bằng bao nhiêu Hz?`,20,0.1,`Hz`,`Đầu B tự do có 6 nút ⇒ k₁ = 5 ⇒ f₁ = (2·5+1)v/(4L) = 11v/(4L) = 22 Hz ⇒ v/(4L) = 2 Hz. Khi B cố định có 6 nút ⇒ k₂ = 5 bó ⇒ f₂ = 5v/(2L) = 10 × (v/(4L)) = 20 Hz.`]
+      [198,`B8`,`VD`,`BT`,`Trên mặt hồ yên lặng, thuyền thực hiện 24 dao động trong 48 s tạo ngọn sóng cao 12 cm, truyền tới bờ cách 10 m sau 5 s (lấy $\\pi = 3{,}14$). Tốc độ dao động cực đại của phần tử nước bằng bao nhiêu cm/s?`,37.7,0.2,`cm/s`,`$T = 48/24$ = 2 s ⇒ $\\omega$ = $\\pi$ rad/s. $v_{\\max} = \\omega A = 3{,}14 \\times 12 \\approx 37{,}7 cm/s$.`],
+      [199,`B12`,`VD`,`BT`,`Giao thoa hai nguồn cùng pha cách nhau 20 cm, $f = 20\\text{ Hz}$. Điểm M cách nguồn 12 cm và 16 cm dao động cực tiểu; giữa M và trung trực có 2 cực đại. Tổng số điểm cực đại trên đoạn AB là bao nhiêu?`,25,0.01,`điểm`,`Trung trực (0$\\lambda$) và 2 cực đại ($1\\lambda$, $2\\lambda$) ⇒ M là cực tiểu ứng với 2,5$\\lambda = 16$−12 = 4 cm ⇒ $\\lambda = 1{,}6\\text{ cm}$. $|k| < 20/1{,}6 = 12{,}5$ ⇒ $k \\in \\{-12..12\\}$ có 25 điểm cực đại.`],
+      [200,`B13`,`VD`,`BT`,`Dây AB đầu A là nút, đầu B tự do có sóng dừng tần số 22 Hz với 6 nút. Giữ nguyên tốc độ truyền sóng, cho đầu B cố định để vẫn có 6 nút thì tần số phải bằng bao nhiêu Hz?`,20,0.1,`Hz`,`Đầu B tự do có 6 nút ⇒ $k_{1} = 5$ ⇒ $f_{1}$ = (2·5+1)v/(4L) = 11v/(4L) = 22 Hz ⇒ v/(4L) = 2 Hz. Khi B cố định có 6 nút ⇒ $k_{2} = 5$ bó ⇒ $f_{2}$ = 5v/(2L) = 10 × (v/(4L)) = 20 Hz.`]
     ];
 
     const BANK = [
@@ -1687,11 +1715,12 @@
       const fExp = Math.floor(Math.log10(freq));
       const fMant = (freq / Math.pow(10, fExp)).toFixed(2);
 
-      document.getElementById(`s2-log-lbl`).textContent = `10^(${exp.toFixed(1)}) m`;
+      document.getElementById(`s2-log-lbl`).textContent = `$10^{${exp.toFixed(1).replace(`.`, `{,}`)}}\\text{ m}$`;
       document.getElementById(`s2-name`).textContent = bandName;
       document.getElementById(`s2-lam`).textContent = lamStr;
-      document.getElementById(`s2-f`).textContent = `${fMant}×10^${fExp} Hz`;
+      document.getElementById(`s2-f`).textContent = `$${fMant.replace(`.`, `{,}`)}\\times 10^{${fExp}}\\text{ Hz}$`;
       document.getElementById(`s2-desc`).innerHTML = `<strong>${bandName}:</strong> ${desc}`;
+      renderMath(document.getElementById(`sim-panel-2`));
     }
 
     function switchSim3Mode(m) {
@@ -2210,6 +2239,7 @@
       const start = (bankPage - 1) * PAGE_SIZE;
       const slice = bankFiltered.slice(start, start + PAGE_SIZE);
       listEl.innerHTML = slice.map(q => renderQuestionCardHtml(q, `bank`, appState.bankAnswers[q.id], true)).join(``);
+      renderMath(listEl);
     }
 
     function answerBankMcq(id, idx) {
@@ -2361,6 +2391,7 @@
         p2.map(q => renderQuestionCardHtml(q, `exam`, buildUserObj(q), examSession.submitted)).join(``) +
         `<div class="panel-tan"><strong>PHẦN III. Câu trắc nghiệm trả lời ngắn (6 câu × 0,25đ = 1,50 điểm)</strong></div>` +
         p3.map(q => renderQuestionCardHtml(q, `exam`, buildUserObj(q), examSession.submitted)).join(``);
+      renderMath(col);
     }
 
     function renderExamPalette() {
@@ -2668,6 +2699,7 @@
     }
 
     initApp();
+    window.addEventListener(`load`, () => renderMath(document.body));
   </script>
 </body>
 </html>
